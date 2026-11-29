@@ -338,7 +338,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Albin Haliti](https://medium.com/@albinhaliti6) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Anmol Vats](https://medium.com/@anmolvats220703) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Arasy Dafa Sulistya Kurniawan](https://medium.com/@arasydafa) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
-- [Aravind Raja](https://medium.com/@aravindraja150) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
+- [Aravind Raja](https://medium.com/@aravindraja150) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Arbnor Mustafa](https://blog.sentry.security/) - Blog at blog.sentry.security, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Arbnor Mustafa](https://medium.com/@arbnormustafa) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Baptiste Leterrier](https://ghost.baptiste-leterrier.com/) - Blog at ghost.baptiste-leterrier.com, 3 articles featured in the Wazuh Ambassadors newsroom.
@@ -354,6 +354,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Dileep Kumar Chokkapu](https://medium.com/@dileepkumarchokkapu) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Dominik Sigl](https://isecng.de/) - Blog at isecng.de, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Dzidula Gati](https://medium.com/@dzidulajubilee) - Medium profile, 4 articles featured in the Wazuh Ambassadors newsroom.
+- [Edison Bujupi](https://medium.com/@ebujupi17) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Efam Harris](https://medium.com/@efamharris) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Ekangwo Hernadez Ebolo](https://medium.com/@hsmiley) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Emmanuel Bama](https://emmanuelbama.net/) - Blog at emmanuelbama.net, 2 articles featured in the Wazuh Ambassadors newsroom.
@@ -398,7 +399,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Luis López](https://medium.com/@llopez870407) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Marco Teixeira](https://medium.com/@mjvmst) - Medium profile, 5 articles featured in the Wazuh Ambassadors newsroom.
 - [Maryam Liaqat](https://medium.com/@maryamliaqat4583) - Medium profile, 9 articles featured in the Wazuh Ambassadors newsroom.
-- [Mattias Hemmingsson](https://lifeandshell.com/) - Blog at lifeandshell.com, 2 articles featured in the Wazuh Ambassadors newsroom.
+- [Mattias Hemmingsson](https://lifeandshell.com/) - Blog at lifeandshell.com, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Mércio Manjor](https://medium.com/@mercio.manjor) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Michael Muenz](https://wazuh-blog.max-it.de/) - Blog at wazuh-blog.max-it.de, 15 articles featured in the Wazuh Ambassadors newsroom.
 - [Michał Bednarczyk](https://medium.com/@michb2000.mb) - Medium profile, 10 articles featured in the Wazuh Ambassadors newsroom.
@@ -409,11 +410,11 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Muhammad Ali](https://medium.com/@alijan262000) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Jawwad](https://medium.com/@muhammadjawwadsiddiquii) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Moiz Uddin Rafay](https://medium.com/@moizuddinrafay) - Medium profile, 12 articles featured in the Wazuh Ambassadors newsroom.
-- [Muhammad Shoaib Shafqat](https://medium.com/@mshoaibshafqat2) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
+- [Muhammad Shoaib Shafqat](https://medium.com/@mshoaibshafqat2) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Usman](https://medium.com/@usmannazir5503) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Mulayam Yadav](https://certbar.com/) - Blog at certbar.com, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Muneer Baig](https://medium.com/@muneer.baig) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
-- [Nadim Saliby](https://blog.nadimjsaliby.com/) - Blog at blog.nadimjsaliby.com, 3 articles featured in the Wazuh Ambassadors newsroom.
+- [Nadim Saliby](https://blog.nadimjsaliby.com/) - Blog at blog.nadimjsaliby.com, 4 articles featured in the Wazuh Ambassadors newsroom.
 - [Oliver Roca](https://alistoir.com/) - Blog at alistoir.com, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Phong Xuan](https://news.fmisec.com/) - Blog at news.fmisec.com, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Raj Vira](https://medium.com/@raj.vira2112) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
@@ -445,7 +446,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Yazin Alhamdi](https://libyacloud.ly/) - Blog at libyacloud.ly, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Yunus Emre ÇOBAN](https://medium.com/@yunusmrcoban) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Yuriy Medvedev](https://blog.pytoshka.me/) - Blog at blog.pytoshka.me, 6 articles featured in the Wazuh Ambassadors newsroom.
-- [Zafer Balkan](https://zaferbalkan.com/) - Blog at zaferbalkan.com, 12 articles featured in the Wazuh Ambassadors newsroom.
+- [Zafer Balkan](https://zaferbalkan.com/) - Blog at zaferbalkan.com, 13 articles featured in the Wazuh Ambassadors newsroom.
 <!-- ambassadors:end -->
 
 ## Community
