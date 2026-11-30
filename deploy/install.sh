@@ -11,6 +11,7 @@ UNITS="$HOME/.config/systemd/user"
 
 mkdir -p "$BOT_DIR/bin" "$UNITS"
 install -m 0644 "$SRC/scripts/update.ts" "$BOT_DIR/bin/update.ts"
+install -m 0644 "$SRC/scripts/versions.ts" "$BOT_DIR/bin/versions.ts"
 install -m 0755 "$SRC/deploy/run-daily.sh" "$BOT_DIR/bin/run-daily.sh"
 
 # Pinned awesome-lint, outside the clone.

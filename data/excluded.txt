@@ -1,5 +1,5 @@
 # Repositories or owners skipped by the daily update (scripts/update.ts).
-# One entry per line: owner/repo or owner. Text after # is a comment.
+# One entry per line: owner/repo, owner, or a full URL (articles, ambassador blogs). Text after # is a comment.
 # Example:
 # someuser/wazuh-homework  # course assignment, not reusable
 # General-purpose projects that mention Wazuh only as one integration among many
@@ -8,3 +8,8 @@ KenyanRedwoods01/Orbit
 elliotsecops/Secure-Fortress-Linux
 alejadxr/AEGIS
 simovilab  # README holds only the repository name
+Atlantium-AI/wazuh-n8n-lab-setup  # no README, removed 2026-11-30
+# Ambassador blogs that no longer exist (the newsroom still links their posts)
+https://medium.com/@cylenth  # Medium 404, checked 2026-11-30
+https://medium.com/@kurniawanhanif63  # Medium 404, checked 2026-11-30
+https://medium.com/@vigan_93792  # Medium 404, checked 2026-11-30

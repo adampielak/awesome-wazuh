@@ -1,0 +1,57 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+
+      - name: Unit tests
+        run: bun test
+
+      - name: Markdown lint
+        run: bunx markdownlint-cli2@0.24.2
+
+      - name: Shell scripts
+        run: shellcheck deploy/*.sh
+
+      # The daily update creates missing records and drops stale ones, so this only warns.
+      - name: Every entry has a version record
+        run: |
+          bun -e '
+            const { syncRecords } = await import("./scripts/versions.ts");
+            const lines = (await Bun.file("README.md").text()).split("\n");
+            const records = JSON.parse(await Bun.file("data/versions.json").text());
+            const synced = syncRecords(lines, records);
+            const missing = Object.keys(synced).filter((u) => !records[u]);
+            const stale = Object.keys(records).filter((u) => !synced[u]);
+            if (missing.length || stale.length) {
+              for (const u of missing) console.log("::warning file=data/versions.json::no version record for " + u + ", the daily update will add one");
+              for (const u of stale) console.log("::warning file=data/versions.json::record without an entry: " + u);
+            } else {
+              console.log(Object.keys(records).length + " entries, all with a record");
+            }
+          '
+
+      - name: Awesome list rules
+        env:
+          # awesome-lint reads the repository description, topics and license with this token.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="$(git branch --show-current)"
+          if [ -n "$branch" ]; then git config "branch.$branch.remote" origin; fi
+          bunx awesome-lint@2.3.0 README.md

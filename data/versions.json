@@ -1,0 +1,1019 @@
+{
+  "https://blog.pytoshka.me/en/post/local-ollama-in-the-wazuh-dashboard-for-llm-powered-insights/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh 4.14.2, wazuh-dashboard:4.14.2"
+  },
+  "https://blog.pytoshka.me/en/post/wazuh-aws-bedrock-mcp-part-1/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names wazuh-manager:4.14.3, wazuh-indexer:4.14.3"
+  },
+  "https://blog.pytoshka.me/en/post/wazuh-aws-bedrock-mcp-part-2/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh Indexer 4.14"
+  },
+  "https://cloud.wazuh.com/": {
+    "scope": "independent",
+    "evidence": "Managed service, the provider runs the release"
+  },
+  "https://documentation.wazuh.com/": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/4.14/upgrade-guide/index.html": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "URL pinned to the 4.14 documentation"
+  },
+  "https://documentation.wazuh.com/current/cloud-security/amazon/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/cloud-security/azure/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/cloud-security/gcp/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/cloud-security/github/monitoring-github-activity.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/cloud-security/office365/monitoring-office365-activity.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/compliance/gdpr/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/compliance/hipaa/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/compliance/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/compliance/nist/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/compliance/pci-dss/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/compliance/tsc/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/deployment-options/deploying-with-kubernetes/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/deployment-options/docker/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/getting-started/architecture.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/installation-guide/": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/migration-guide/creating/wazuh-central-components.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/migration-guide/restoring/wazuh-central-components.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/proof-of-concept-guide/block-malicious-actor-ip-reputation.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/proof-of-concept-guide/leveraging-llms-for-alert-enrichment.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-docker.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/quickstart.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/release-notes/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/upgrade-guide/troubleshooting.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/api/reference.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/api/securing-api.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/active-response/custom-active-response-scripts.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/windows-registry-monitoring.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/system-calls-monitoring/how-it-works.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/osquery.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/how-it-works.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/indexer-api/securing-indexer-api.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/manager/alert-management.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/reference/tools/cluster-control.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/reference/tools/verify-agent-conf.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-regex.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/ruleset/cdb-list.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/ruleset/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/ruleset/testing.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/wazuh-dashboard/troubleshooting.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/wazuh-indexer-cluster/index-lifecycle-management.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/wazuh-indexer/migrating-wazuh-indices.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/wazuh-indexer/wazuh-indexer-tuning.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/index.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/load-balancers.html": {
+    "scope": "current",
+    "evidence": "Follows documentation.wazuh.com/current"
+  },
+  "https://github.com/0xdolan/wazuh-slack-integration": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.12"
+  },
+  "https://github.com/0xdolan/wazuh-telegram-integration": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.12"
+  },
+  "https://github.com/0xMR007/Lab4PurpleSec": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/21Yeet21/wazuh-auto-generator": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/AbstractionsLab/idps-escape": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "radar/docker-compose.core.yml: wazuh-indexer:4.14"
+  },
+  "https://github.com/Ahmed-Emad-Nasr/Malware-Analysis-and-Prevention-Strategy": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/Ahmed-Emad-Nasr/SOC-Environment": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/AJahmadcyber/homelab-mdr": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docs/phase-progress.md: Wazuh 4.9"
+  },
+  "https://github.com/aleemladha/ludus_wazuh_agent": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "defaults/main.yml: wazuh-agent-4.8"
+  },
+  "https://github.com/alextibor/wazuh-fortigate-rules-decoders": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/alonsobsd/wazuh-freebsd-ruleset": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/angolo40/WazuhMikrotik": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.8.0"
+  },
+  "https://github.com/armanfeyzi/grafana-wazuh-data-source": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README requires Wazuh 4.7+ (added 2026-11-30)"
+  },
+  "https://github.com/autonubil/go-wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "generator/generation.md: wazuh/v4.2"
+  },
+  "https://github.com/bayusky/wazuh-custom-rules-and-decoders": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "install-agent.sh: packages.wazuh.com/4.x"
+  },
+  "https://github.com/bayusky/wazuh-telegram": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/BeardedTinker/ha-wazuh-agent-addon": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "wazuh-agent/CHANGELOG.md: Wazuh Agent: 4.14"
+  },
+  "https://github.com/BeardedTinker/wazuh-homelab-security": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.14.9, Wazuh Manager 4.14.9"
+  },
+  "https://github.com/branchnetconsulting/wazuh-tools": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/captainobvious-sec/wazuh-field-notes": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/ChiefGyk3D/siem-docker-stack": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": ".env.example: WAZUH_VERSION=4.9"
+  },
+  "https://github.com/cisagov/ansible-role-wazuh-agent": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/crow1011/wazuh2thehive": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/DShamzaj/wazuh-shadow-ai-detection": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/Esther7171/Wazuh-SOC-Lab": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Docs/02-agent-management/uninstall-wazuh-agent.md: wazuh-agent-4.14"
+  },
+  "https://github.com/eugenehr/wazuh-custom-telegram": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/EvilForge/wazuh-unifi-decoder": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/Francis206/wazuh-ai-soc-azure": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docker-compose.yml: wazuh-manager:4.9"
+  },
+  "https://github.com/fredycibersec/ENS-Wazuh-integration": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh-4.x, Wazuh 4.x"
+  },
+  "https://github.com/gbrigandi/mcp-server-wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh server (v4.12"
+  },
+  "https://github.com/gensecaihq/Wazuh-Autopilot": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.14"
+  },
+  "https://github.com/gensecaihq/Wazuh-MCP-Server": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.8.0, Wazuh-4.8.0"
+  },
+  "https://github.com/grulicht/terraform-provider-wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docker/docker-compose.yml: wazuh-manager:4.14"
+  },
+  "https://github.com/H2FSpawn/wazuh-mikrotik-decoder": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.12"
+  },
+  "https://github.com/Haralishev77/wazuh_findings_exporter": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/hasanaijaz/Wazuh-SIEM-Bruteforce-Detection": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/heraclescap/sigwaz-cli": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/HK101-cyber/soc-home-lab": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/INFOKOM-KI/php2shell-wazuh-rules": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/INFOKOM-KI/Wazuh-MCP-Server": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/initiativa/wazuh": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/JoernSchoenyan/Sophos-Wazuh-SOC": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/juaromu/wazuh-nmap": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/juaromu/wazuh-opencti": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/k1shlabs/COPY-FAIL-Detection-with-Wazuh-4.14.4": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.14.4, Wazuh-4.14.4"
+  },
+  "https://github.com/k1shlabs/Detect-Quartet-of-Linux-local-root-vulns-with-Wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/k1shlabs/PHP2Shell-Detection-with-Wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/k1shlabs/wazuh-fim-adh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/k1shlabs/WAZUH-Process-Tree-Viewer": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/Lariinz/Alienvault-OTX-Wazuh": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/lex-org/wazuh-tenant-orchestrator": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/lidless-labs/soc-stack": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docs/operations/artifact-pins.md pins the Wazuh 4.9 installer, wazuh_version 4.9.2 (added 2026-11-30)"
+  },
+  "https://github.com/lidless-labs/wazuh-mcp": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/M-med/Active-Directory-Simulation-Attack-": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docs/installation-wazuh.md: wazuh-agent-4.14"
+  },
+  "https://github.com/maikroservice/wazuh-integrations": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/malwarekid/SOAR-Flow": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.10"
+  },
+  "https://github.com/manishrawat21/soc-automation-lab": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/MaximeWewer/wazuh-agent-helm": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names chart versions 4.14.2 and 4.13.4, matching Wazuh agent versions (added 2026-11-30)"
+  },
+  "https://github.com/MaximeWewer/wazuh-operator": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.9"
+  },
+  "https://github.com/MaximeWewer/wazuh-prometheus-exporter": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or docs/metrics.md (checked 2026-11-30)"
+  },
+  "https://github.com/misje/opencti-wazuh-connector": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/mjvmsteixeira/wazuh-community-rulesets": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README reports results measured on wazuh-analysisd v4.14.8 (added 2026-11-30)"
+  },
+  "https://github.com/morgoved/wazuh-helm": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names wazuh-indexer:4.14.10"
+  },
+  "https://github.com/mrtc0/wazuh-ruby-client": {
+    "versions": [
+      "3.x"
+    ],
+    "evidence": "README names Wazuh v3.11.1, Wazuh v3.11.0"
+  },
+  "https://github.com/octopus237/Agentic-AI": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/p3nix/malware-hub-honeynet": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh-4.14, Wazuh 4.14"
+  },
+  "https://github.com/PacktPublishing/Security-Monitoring-using-Wazuh": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/ph0tacular/unifi-wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.14"
+  },
+  "https://github.com/phastier/wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.14.3, Wazuh 4.14.5"
+  },
+  "https://github.com/pho5nix/Red-Threat-Redemption-SIEM": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "02.  Cores  SIEM Stack.md: packages.wazuh.com/4.x"
+  },
+  "https://github.com/pyToshka/docker-wazuh-agent": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh agent v4.3.10"
+  },
+  "https://github.com/pyToshka/wazuh-prometheus-exporter": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/Q-Feeds/Q-Feeds-Wazuh-Integration": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README badge names Wazuh 4.x+ (added 2026-11-30)"
+  },
+  "https://github.com/RasheedFarhat/DaC-Pipeline": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh_v4.9, Wazuh v4.9.0"
+  },
+  "https://github.com/ruiiiijiiiiang/wazuh-flake": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/samma-io/wazuh-help": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/SamsonIdowu/DaC": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/Sbharadwaj05/sb-siem-mcp": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "README names Wazuh 4.14.5, Wazuh 4.x"
+  },
+  "https://github.com/shahenwaz/wazuh-security-monitoring": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docs/wazuh-server-setup.md: Wazuh 4.14"
+  },
+  "https://github.com/shivasairaj/sentinelops-real-time-siem-soc": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh-4.7"
+  },
+  "https://github.com/socfortress/CoPilot": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/socfortress/wazuh-mcp-server": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/socfortress/Wazuh-Rules": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh-Manager Version 4.x"
+  },
+  "https://github.com/soctalk/soctalk": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "attack-simulator/Dockerfile: Wazuh agent 4.9"
+  },
+  "https://github.com/st0rm-cr0w/wazuh-synology-dsm-nas-decoder-and-rules": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.7.4"
+  },
+  "https://github.com/theflakes/StoW": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/tofan0810/Wazuh-SOC-lab": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh--4.14.5, Wazuh 4.14.5"
+  },
+  "https://github.com/Tomo-9925/wazuh-pi-hole-decoder-and-rules": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/Tomo-9925/wazuh-synology-dsm-decoder-and-rules": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/tread-lightly/KSC_decoders_and_rules_for_Wazuh": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/TridentStack/wazuh-docker-secure": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/UsmanPrime/Wazuh-Setup": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/wazuh": {
+    "scope": "independent",
+    "evidence": "Organization page"
+  },
+  "https://github.com/wazuh/wazuh-ansible": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "Tag v4.14.11 for 4.x; main branch deploys 5.0+"
+  },
+  "https://github.com/wazuh/wazuh-dashboard-plugins": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "Tag v4.14.11 and v5.0.0-rc2"
+  },
+  "https://github.com/wazuh/wazuh-docker": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "Tag v4.14.11 and v5.0.0-rc2"
+  },
+  "https://github.com/wazuh/wazuh-documentation": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "Tag v4.14.11 and v5.0.0-rc2"
+  },
+  "https://github.com/wazuh/wazuh-indexer-security-analytics": {
+    "versions": [
+      "5.x"
+    ],
+    "evidence": "Developed on 5.0 branches"
+  },
+  "https://github.com/wazuh/wazuh-indexer/issues/201": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names wazuh-indexer@4.8.1, wazuh-indexer@4.8.2"
+  },
+  "https://github.com/wazuh/wazuh-kubernetes": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "Tag v4.14.11 and v5.0.0-rc2"
+  },
+  "https://github.com/wazuh/wazuh-packages/issues/1962": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh version: 4.4.0, wazuh-agent-4.4.0"
+  },
+  "https://github.com/wazuh/wazuh-puppet": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Tags up to v4.14.11, no 5.x tag"
+  },
+  "https://github.com/wazuh/wazuh-virtual-machines": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "Tag v4.14.11 and v5.0.0-rc2"
+  },
+  "https://github.com/wazuh/wazuh/blob/v5.0.0-rc2/tools/migration/wazuh-migrate-identity.py": {
+    "versions": [
+      "5.x"
+    ],
+    "evidence": "File in tag v5.0.0-rc2; rc2 release notes (#39109) describe it as 4.x to 5.0 migration"
+  },
+  "https://github.com/wazuh/wazuh/discussions": {
+    "scope": "independent",
+    "evidence": "Discussion forum, threads cover many releases"
+  },
+  "https://github.com/wazuh/wazuh/issues/20176": {
+    "scope": "independent",
+    "evidence": "Feature request, not tied to a release"
+  },
+  "https://github.com/wazuh/wazuh/issues/31037": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Reported 2025-07-22 on the latest release; only 4.x had stable releases then"
+  },
+  "https://github.com/wazuh/wazuh/tree/v4.14.11/ruleset": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Tree pinned to tag v4.14.11"
+  },
+  "https://github.com/xArshh/Wazuh-MikroTik-Integration": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh: 4.12"
+  },
+  "https://github.com/xrisbarney/Wazuh-alert-manager": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.12.0, Wazuh 4.14.9"
+  },
+  "https://github.com/zbalkan/rulevis": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.14.10"
+  },
+  "https://github.com/zbalkan/wazuhdevenv": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://github.com/zbalkan/wazuhevtx": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "tests/fixtures/README.md: Wazuh 4.14"
+  },
+  "https://github.com/Zep11/Home-SOC-Lab-Wazuh": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://github.com/zhadyz/AI_SOC": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docs/WAZUH_INTEGRATION_GUIDE.md: Wazuh Manager 4.x"
+  },
+  "https://github.com/zshguy/tyrian-detection-pack": {
+    "scope": "unverified",
+    "evidence": "No Wazuh version named in the README or version files"
+  },
+  "https://medium.com/@naseefhussain83/automated-threat-detection-response-using-wazuh-shuffle-777bee8370fc": {
+    "scope": "unverified",
+    "evidence": "Page names no Wazuh version"
+  },
+  "https://registry.terraform.io/providers/grulicht/wazuh": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Provider repository grulicht/terraform-provider-wazuh tests against wazuh-manager:4.14 (docker/docker-compose.yml)"
+  },
+  "https://shuffler.io/": {
+    "scope": "independent",
+    "evidence": "Third-party product home page"
+  },
+  "https://sobanmalikk.medium.com/snapshot-and-restore-configuration-in-wazuh-addb9ac3180e": {
+    "scope": "unverified",
+    "evidence": "Page names no Wazuh version"
+  },
+  "https://wazuh.blog/": {
+    "scope": "independent",
+    "evidence": "Blog home page, posts cover many releases"
+  },
+  "https://wazuh.com/ambassadors-program/": {
+    "scope": "independent",
+    "evidence": "Program page"
+  },
+  "https://wazuh.com/ambassadors-program/find-your-ambassador/": {
+    "scope": "independent",
+    "evidence": "Program directory"
+  },
+  "https://wazuh.com/blog/": {
+    "scope": "independent",
+    "evidence": "Blog index, posts cover many releases"
+  },
+  "https://wazuh.com/blog/automating-linux-endpoint-hardening-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh 4.14.4, Wazuh agent 4.14.4"
+  },
+  "https://wazuh.com/blog/automating-windows-endpoint-hardening-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh 4.14.3, Wazuh agent 4.14.3"
+  },
+  "https://wazuh.com/blog/detecting-apt-repository-tampering-on-ubuntu-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Article text names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://wazuh.com/blog/detecting-common-linux-impact-techniques-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Article text names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://wazuh.com/blog/detecting-threats-in-an-air-gapped-environment-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Article text names Wazuh 4.x (added 2026-11-30)"
+  },
+  "https://wazuh.com/blog/ensuring-nis2-compliance-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh 4.8.2"
+  },
+  "https://wazuh.com/blog/index-backup-management/": {
+    "versions": [
+      "3.x"
+    ],
+    "evidence": "Post tagged Wazuh 3.13, Elasticsearch and Open Distro"
+  },
+  "https://wazuh.com/blog/integrating-servicenow-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh 4.12.0, Wazuh agent 4.12.0"
+  },
+  "https://wazuh.com/blog/introducing-wazuh-cti/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page: CTI vulnerability feed from Wazuh 4.12.0; 5.0 named only as a plan"
+  },
+  "https://wazuh.com/blog/real-time-threat-correlation-with-wazuh-and-opencti/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh 4.14.6, Wazuh agent 4.14.6"
+  },
+  "https://wazuh.com/blog/wazuh-integration-with-shuffle/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Page names Wazuh 4.14.5, Wazuh 4.4.0"
+  },
+  "https://wazuh.com/community/": {
+    "scope": "independent",
+    "evidence": "Community channels page"
+  },
+  "https://wazuh.com/newsroom/source/ambassadors/": {
+    "scope": "independent",
+    "evidence": "News index, posts cover many releases"
+  },
+  "https://wazuh.com/services/professional-support/": {
+    "scope": "independent",
+    "evidence": "Support service page"
+  },
+  "https://wazuh.com/services/training-courses/": {
+    "scope": "independent",
+    "evidence": "Training catalog page"
+  },
+  "https://www.initmax.com/wazuh-training/": {
+    "scope": "unverified",
+    "evidence": "Training page read in a browser on 2026-11-30; it names no Wazuh version"
+  },
+  "https://www.songer.pro/how-to-send-wazuh-alerts-to-jira/": {
+    "scope": "unverified",
+    "evidence": "Page names no Wazuh version"
+  },
+  "https://www.udemy.com/course/complete-wazuh-course/": {
+    "scope": "unverified",
+    "evidence": "Course page read in a browser on 2026-11-30 (last updated 10/2026); title, description and reviews name no Wazuh version"
+  },
+  "https://www.youtube.com/@wazuh": {
+    "scope": "independent",
+    "evidence": "Video channel, videos cover many releases"
+  }
+}

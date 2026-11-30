@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { safeName, isPublicHost, isOffensive, cleanDescription, insertionLine, listedRepos, route, wazuhVersions, entry, gitlabCandidates, externalLinks, classifyLink } from "./update";
+import {
+  safeName, isPublicHost, isOffensive, cleanDescription, insertionLine, listedRepos, route as routeOf, wazuhVersions, entry, externalLinks, classifyLink,
+  applyRename, moveRecord, baseScore, readmeScore, foreignShare, hardSkip, fromRepo, fromGitLab, decodeEntities, safeTitle, stripTags, articleHeading, articleSummary, pickArticles, versionRecord,
+} from "./update";
+
+const route = (r: { full_name: string; description: string | null; topics?: string[] }) => routeOf({ name: r.full_name, desc: r.description, topics: r.topics });
 
 const repo = (full_name: string, description: string, topics: string[] = []) =>
   ({ full_name, description, topics, html_url: `https://github.com/${full_name}`, stargazers_count: 10, pushed_at: "", archived: false, fork: false, owner: { login: full_name.split("/")[0] } });
@@ -149,7 +154,7 @@ describe("wazuhVersions", () => {
     expect(wazuhVersions("Tested with Wazuh 4.14.1")).toEqual(["4.x"]);
     expect(wazuhVersions("image: wazuh/wazuh-manager:4.9.2")).toEqual(["4.x"]);
     expect(wazuhVersions("Requires Wazuh v4.x or later")).toEqual(["4.x"]);
-    expect(wazuhVersions("Wazuh version 5.0 support")).toEqual(["5.x pre-release"]);
+    expect(wazuhVersions("Wazuh version 5.0 support")).toEqual(["5.x"]);
   });
   test("ignores versions of other software", () => {
     expect(wazuhVersions("Wazuh API client for Python 3.10")).toEqual([]);
@@ -158,31 +163,15 @@ describe("wazuhVersions", () => {
   test("3.x next to 4.x is history, both 4 and 5 are kept", () => {
     expect(wazuhVersions("Migrated from Wazuh 3.13 to Wazuh 4.7")).toEqual(["4.x"]);
     expect(wazuhVersions("Wazuh 3.13 only")).toEqual(["3.x"]);
-    expect(wazuhVersions("Works on Wazuh 4.14 and Wazuh 5.0")).toEqual(["4.x", "5.x pre-release"]);
+    expect(wazuhVersions("Works on Wazuh 4.14 and Wazuh 5.0")).toEqual(["4.x", "5.x"]);
   });
 });
 
 describe("entry", () => {
-  test("version tags follow the description", () => {
-    expect(entry(repo("a/b", "x"), "Rules for X.", ["4.x"])).toBe("- 🟡 [a/b](https://github.com/a/b) - Rules for X. `4.x`");
-    expect(entry(repo("a/b", "x"), "Rules for X.")).toBe("- 🟡 [a/b](https://github.com/a/b) - Rules for X.");
-  });
-});
-
-describe("gitlabCandidates", () => {
-  const now = Date.parse("2026-11-30");
-  const p = (path: string, star_count: number, description: string | null, extra = {}) =>
-    ({ path_with_namespace: path, web_url: `https://gitlab.com/${path}`, description, star_count, last_activity_at: "2026-10-01T00:00:00Z", ...extra });
-  test("keeps starred, recent, Wazuh-related projects, sorted", () => {
-    const out = gitlabCandidates([
-      p("z/wazuh-tools", 3, "Tools"), p("a/wazuh-rules", 5, "Rules"), p("b/other", 9, "Not related"),
-      p("c/wazuh-docker", 4, "Mirror of https://github.com/x/y"), p("d/wazuh-old", 7, "Old", { last_activity_at: "2020-01-01T00:00:00Z" }),
-      p("e/wazuh-fork", 6, "Fork", { forked_from_project: {} }), p("f/wazuh-low", 1, "Low"),
-    ], "", new Set(), now);
-    expect(out).toEqual(["https://gitlab.com/a/wazuh-rules (5 stars)", "https://gitlab.com/z/wazuh-tools (3 stars)"]);
-  });
-  test("skips listed and excluded projects", () => {
-    expect(gitlabCandidates([p("a/wazuh-x", 5, "X"), p("b/wazuh-y", 5, "Y")], "see https://gitlab.com/a/wazuh-x", new Set(["b/wazuh-y"]), now)).toEqual([]);
+  test("new entries carry no tag, the tag comes from data/versions.json", () => {
+    expect(entry({ name: "a/b", url: "https://github.com/a/b" }, "Rules for X.")).toBe("- 🟡 [a/b](https://github.com/a/b) - Rules for X.");
+    expect(versionRecord(["4.x"], "README", "2026-11-30")).toEqual({ versions: ["4.x"], evidence: "README names Wazuh 4.x (added 2026-11-30)" });
+    expect(versionRecord([], "README", "2026-11-30")).toEqual({ scope: "unverified", evidence: "README names no Wazuh version (added 2026-11-30)" });
   });
 });
 
@@ -203,5 +192,101 @@ describe("link health", () => {
 describe("route, new sections", () => {
   test("hardening repositories go to Hardening", () => {
     expect(route(repo("a/wazuh-cis-hardening", "CIS benchmark hardening checks for Wazuh SCA"))).toBe("## Hardening");
+  });
+});
+
+describe("renames", () => {
+  test("URL and an owner/name label follow the rename, other labels stay", () => {
+    const lines = [
+      "- 🟡 [old/x](https://github.com/old/x) - X.",
+      "- 🟡 [Nice Name](https://github.com/old/x/tree/main/docs) - Docs.",
+      "- 🟡 [old/xy](https://github.com/old/xy) - Other.",
+    ];
+    expect(applyRename(lines, "old/x", "new/x")).toEqual([
+      "- 🟡 [new/x](https://github.com/new/x) - X.",
+      "- 🟡 [Nice Name](https://github.com/new/x/tree/main/docs) - Docs.",
+      "- 🟡 [old/xy](https://github.com/old/xy) - Other.",
+    ]);
+  });
+  test("version records move with the URL", () => {
+    const r: any = { "https://github.com/old/x": { versions: ["4.x"], evidence: "e" }, "https://github.com/old/xy": { scope: "unverified", evidence: "u" } };
+    moveRecord(r, "https://github.com/old/x", "https://github.com/new/x");
+    expect(Object.keys(r).sort()).toEqual(["https://github.com/new/x", "https://github.com/old/xy"]);
+  });
+});
+
+describe("quality score", () => {
+  const now = Date.parse("2026-11-30T00:00:00Z");
+  const c = (o: Partial<ReturnType<typeof fromRepo>> = {}) => ({
+    name: "a/wazuh-rules", url: "https://github.com/a/wazuh-rules", desc: "Wazuh rules for X", stars: 2, forks: 0,
+    pushed: "2026-11-01T00:00:00Z", license: true, topics: [], owner: "a", host: "github" as const, ...o,
+  });
+  test("stars, activity, forks, license and a Wazuh name add up", () => {
+    expect(baseScore(c({ stars: 120, forks: 9 }), now).score).toBe(4 + 2 + 1 + 1 + 1);
+    expect(baseScore(c({ name: "a/rules", stars: 2, license: null, pushed: "2026-03-01T00:00:00Z" }), now).score).toBe(1);
+  });
+  test("course work and portfolios lose points", () => {
+    expect(baseScore(c({ name: "a/x", desc: "Wazuh rules, internship assignment" }), now).score).toBe(2 + 1 - 3);
+  });
+  test("personal labs and general SIEM tools lose points", () => {
+    expect(baseScore(c({ name: "a/x", desc: "My SOC home lab with Wazuh" }), now).score).toBe(2 + 1 - 2);
+    expect(baseScore(c({ name: "a/x", desc: "Alert triage for Splunk, Sentinel and Wazuh" }), now).score).toBe(2 + 1 - 2);
+    expect(baseScore(c({ name: "a/x", desc: "Wazuh to Splunk forwarder" }), now).score).toBe(2 + 1);
+  });
+  test("README language", () => {
+    expect(foreignShare("Wazuh rules for Windows")).toBe(0);
+    expect(foreignShare("Wazuh 規則與解碼器的測試環境說明")).toBeGreaterThan(0.5);
+    expect(foreignShare("")).toBe(0);
+  });
+  test("README depth, setup section and a named version add up", () => {
+    const readme = "# X\n\n## Installation\n\n" + "Wazuh 4.14 rules. ".repeat(200);
+    expect(readmeScore(readme, ["4.x"]).score).toBe(2 + 1 + 1);
+    expect(readmeScore("short", []).score).toBe(0);
+  });
+  test("hard filters", () => {
+    const listed = new Set(["a/listed"]);
+    expect(hardSkip(c({ name: "a/listed" }), listed, "", new Set(), now)).toBe("listed");
+    expect(hardSkip(c({ url: "https://gitlab.com/g/p", name: "g/p", desc: "Wazuh p" }), listed, "see https://gitlab.com/g/p", new Set(), now)).toBe("listed");
+    expect(hardSkip(c(), listed, "", new Set(["a"]), now)).toBe("excluded");
+    expect(hardSkip(c({ owner: "wazuh" }), listed, "", new Set(), now)).toBe("official org, curated by hand");
+    expect(hardSkip(c({ pushed: "2025-01-01T00:00:00Z" }), listed, "", new Set(), now)).toBe("inactive");
+    expect(hardSkip(c({ name: "a/rules", desc: "Rules for X and Y" }), listed, "", new Set(), now)).toBe("wazuh only in topics");
+    expect(hardSkip(c({ desc: "Mirror of the Wazuh docker repository" }), listed, "", new Set(), now)).toBe("mirror");
+    expect(hardSkip(c(), listed, "", new Set(), now)).toBeNull();
+  });
+  test("GitHub and GitLab answers map to candidates", () => {
+    const g = fromRepo({ full_name: "a/b", html_url: "https://github.com/a/b", description: "d", stargazers_count: 4, forks_count: 1, pushed_at: "p", archived: false, fork: false, license: { spdx_id: "MIT" }, owner: { login: "a" } });
+    expect([g.name, g.stars, g.license, g.host]).toEqual(["a/b", 4, true, "github"]);
+    const l = fromGitLab({ path_with_namespace: "g/sub/p", web_url: "https://gitlab.com/g/sub/p", description: "d", star_count: 3, last_activity_at: "t", readme_url: "https://gitlab.com/g/sub/p/-/blob/main/README.md" });
+    expect([l.owner, l.license, l.readmeUrl]).toEqual(["g", null, "https://gitlab.com/g/sub/p/-/raw/main/README.md"]);
+  });
+});
+
+describe("articles", () => {
+  test("entities and tags are decoded and stripped", () => {
+    expect(decodeEntities("A &amp; B &#8217;s &#x2019; &hellip;")).toBe("A & B ’s ’ ...");
+    expect(stripTags("<p>Hi <b>there</b></p><script>x()</script>").replace(/\s+/g, " ").trim()).toBe("Hi there");
+  });
+  test("titles lose markup, links and long dashes", () => {
+    expect(safeTitle("Detecting X &#8211; with [Wazuh](https://evil.example)")).toBe("Detecting X - with");
+    expect(safeTitle("<b>")).toBeNull();
+  });
+  test("articles are routed by topic", () => {
+    expect(articleHeading({ title: "Wazuh MCP server with Claude", desc: "" })).toBe("### AI & LLM Integration");
+    expect(articleHeading({ title: "Detecting ransomware with Wazuh", desc: "" })).toBe("### Detection & Response");
+    expect(articleHeading({ title: "Building a Wazuh home lab", desc: "" })).toBe("### Labs");
+    expect(articleHeading({ title: "Wazuh agent groups", desc: "" })).toBe("### General");
+  });
+  test("listed and excluded articles are skipped, official first, then newest", () => {
+    const a = (url: string, date: string, official = false) => ({ title: "t", url, desc: "d", date, official, body: async () => "" });
+    const out = pickArticles([a("https://dev.to/u/a", "2026-11-20"), a("https://dev.to/u/b", "2026-11-25"), a("https://wazuh.com/blog/c/", "2026-11-01", true), a("https://dev.to/u/listed", "2026-11-28"), a("https://dev.to/u/ex", "2026-11-29")],
+      "see https://dev.to/u/listed", new Set(["https://dev.to/u/ex"]));
+    expect(out.map((x) => x.url)).toEqual(["https://wazuh.com/blog/c/", "https://dev.to/u/b", "https://dev.to/u/a"]);
+  });
+  test("the description comes from what the post says it shows", () => {
+    const page = stripTags("<p>Air-gapped networks are isolated.</p><p>In this blog post, we demonstrate how to use Wazuh to detect vulnerable software , unauthorized USB storage devices <b>and</b> malicious files.</p><p>In this blog post, we demonstrate how Wazuh works.</p>");
+    expect(articleSummary(page)).toBe("Shows how to use Wazuh to detect vulnerable software, unauthorized USB storage devices and malicious files.");
+    expect(articleSummary("In this post, we show how Wazuh detects APT repository tampering on Ubuntu 24.04 endpoints. More text.")).toBe("Shows how Wazuh detects APT repository tampering on Ubuntu 24.04 endpoints.");
+    expect(articleSummary("Impact techniques are actions that attackers perform.")).toBeNull();
   });
 });

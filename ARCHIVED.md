@@ -6,3 +6,4 @@ Repositories removed from the main list because they were archived by their owne
 - 🟢 [Official Ruleset](https://github.com/wazuh/wazuh-ruleset) - Former standalone rule repository, merged into the main repository. (archived 2026-11-14)
 - 🟡 [Ghost47-coder/Wazuh-Rules](https://github.com/Ghost47-coder/Wazuh-Rules) - Custom rule set and decoders. (removed 2026-11-14)
 - 🟡 [SIEM Intelligence - Certified Wazuh Administrator](https://www.siemintelligence.com/wazuh-admin-training) - CWA credential. (removed 2026-11-30, URL returns 404)
+- 🟡 [Atlantium-AI/wazuh-n8n-lab-setup](https://github.com/Atlantium-AI/wazuh-n8n-lab-setup) - Files and scripts to set up a Wazuh and n8n lab. (removed 2026-11-30, no README or setup instructions)

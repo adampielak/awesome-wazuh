@@ -1,6 +1,13 @@
 // markdownlint-cli2 config. Awesome list entries are single long lines by convention.
+// The globs cover the list, its project files and the generated version pages; docs/ and
+// examples/ are inherited reference material and are not linted yet.
 {
   "config": {
     "MD013": false
-  }
+  },
+  "globs": [
+    "*.md",
+    "deploy/*.md",
+    "versions/*.md"
+  ]
 }

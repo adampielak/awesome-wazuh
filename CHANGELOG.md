@@ -30,3 +30,16 @@
 - scripts/update.ts: version tags for new repositories from their README; MAX_REMOVE guard against mass removal; report-only link health check for non-GitHub links and GitLab candidate search; deterministic ordering of discovered repositories; Hardening section routing.
 - .markdownlint-cli2.jsonc: line length rule off for list entries; bare emails wrapped.
 - CONTRIBUTING.md, ARCHITECTURE.md, deploy/README.md: version tag rules, section list, new summary fields and environment variables.
+
+## 2026-11-30 (2)
+
+- scripts/versions.ts: release tracking per major from the wazuh/wazuh releases API and the documentation index; generated release blocks, a status paragraph and pages in versions/ (5.x, 4.x, 3.x, version-independent, not verified); pinned release and documentation links move to the newest release of the same major. A 5.x GA release needs no hand edits.
+- data/versions.json: one record per entry with the evidence for its version; the 159 entries without a tag reviewed: 37 tagged from the versions their pages name (31 4.x, 5 4.x and 5.x, 1 3.x), 14 version-independent, 61 following the current documentation, 46 not verified, 1 removed.
+- scripts/update.ts: discovery scores projects (activity, README, license, setup section, Wazuh version, name) instead of a 10-star floor; threshold 9 points, at most 10 projects a run; personal labs and general SIEM tools lose points; READMEs not in English are skipped; candidates one point short are reported.
+- scripts/update.ts: GitLab projects and articles (Wazuh blog Engineering, dev.to) are added to README, not only reported; article descriptions come from the sentence where the post says what it shows.
+- scripts/update.ts: ambassador blogs listed in data/excluded.txt are skipped; 3 Medium profiles that return 404 excluded and removed.
+- README.md: 19 entries added (10 found by discovery, 3 Wazuh blog posts, 5 projects re-reviewed from the 17 rejected by the star floor, Q-Feeds), descriptions written from each project's README and sections corrected by hand; Atlantium-AI/wazuh-n8n-lab-setup removed (no README).
+- 403 links checked in a browser: alistoir.com, Udemy, initmax and Medium profiles load; Udemy and initmax name no Wazuh version.
+- .github/workflows/validate.yml: unit tests, markdownlint, shellcheck, version records and awesome-lint on every push and pull request.
+- deploy/run-daily.sh, deploy/install.sh: data/versions.json and versions/ committed with README.md; symlink guard for data/ and versions/; versions.ts installed.
+- ARCHITECTURE.md lint errors fixed; markdownlint covers *.md, deploy/ and versions/.
