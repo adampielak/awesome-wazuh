@@ -108,15 +108,28 @@ Ready-to-use templates for different deployment scenarios:
 ### README.md Sections
 
 1. **Official Documentation** - Wazuh official resources
-2. **Getting Started** - Entry points for new users
-3. **Deployment** - Installation methods (Docker, K8s, Terraform, Ansible, Cloud)
-4. **Rules & Detection** - Wazuh detection capabilities + Synology NAS (vendor-specific)
-5. **Integrations** - External platform connections (Alerting, Ticketing, Threat Intel, Cloud, SOAR)
-6. **Compliance** - Regulatory framework mappings
-7. **Training & Certification** - Learning resources
-8. **Ambassador Program** - Community leadership opportunities
-9. **Community** - Support and networking
-10. **Contributing** - How to contribute
+2. **Wazuh Versions** - Resources tied to one major version: 4.x (stable) and 5.x (pre-release)
+3. **Getting Started** and **Setup Guides** - Entry points for new users
+4. **Deployment** - Docker, Kubernetes, Terraform / OpenTofu, configuration management, virtual machines
+5. **Rules & Detection** - Rule testing, community and vendor-specific rules, detection modules
+6. **Integrations** - Alerting, ticketing, threat intelligence, cloud platforms, SOAR, custom integrations
+7. **Architecture & Performance** - Server cluster, load balancing, indexer tuning and retention
+8. **Hardening** - Securing the Wazuh APIs and endpoint hardening with SCA
+9. **Maintenance** - Backup and restore, upgrade and migration, troubleshooting, known issues
+10. **Tools & Utilities** - Utilities, AI and MCP tools
+11. **Compliance** - Regulatory framework mappings
+12. **Training & Certification** - Learning resources
+13. **Guides & Tutorials** - Blogs, AI and LLM integration, detection and response, labs
+14. **Wazuh Ambassadors** - Ambassador blogs, rebuilt daily from the Wazuh newsroom
+15. **Community**, **Examples**, **Contributing**, **Footnotes**
+
+### Version Tags
+
+Entries tied to a Wazuh major version end with a tag in backticks: `4.x`, `5.x pre-release` or `3.x`. An entry without a tag is version-independent or does not name a version. Wazuh 5.0 has no stable release yet (latest prerelease v5.0.0-rc2), so 5.x resources are kept in one subsection of Wazuh Versions instead of a parallel tree of categories, and every 5.x tag says `pre-release`. Official documentation for one version links to the pinned `/4.14/` path, not `/current/`.
+
+Community repositories are tagged from the versions their README names (`scripts/update.ts`, `wazuhVersions`); this is evidence that the author worked with that version, not a compatibility guarantee. Repositories of the `wazuh` organization are not tagged automatically, because their main branches already track the next major version.
+
+When 5.0 becomes generally available: set `WAZUH5_PRERELEASE` to `false` in `scripts/update.ts`, rename the subsection to Wazuh 5.x, replace the `5.x pre-release` tags with `5.x` and add the pinned 5.x documentation path once it is published.
 
 ### docs/ Sections
 

@@ -18,3 +18,15 @@
 ## 2026-11-28
 
 - scripts/update.ts: the ambassador refresh fetched a CloudFront copy of the newsroom up to 3 days old, whose WordPress nonce had expired, so admin-ajax returned 403 and only the first 9 of ~480 posts were parsed (refresh skipped on most days). The newsroom request now carries a cache-busting query string; a failed admin-ajax page is logged with its status.
+
+## 2026-11-30
+
+- Wazuh state checked against GitHub releases and documentation: 4.14.11 is the latest stable release, 5.0 has prereleases only (v5.0.0-rc2), 5.0 documentation is not published.
+- README.md: new Wazuh Versions section (4.x and 5.x pre-release); new sections Rule Testing, Architecture & Performance, Hardening, Upgrade & Migration, Troubleshooting.
+- README.md: version tags (`4.x`, `5.x pre-release`, `3.x`) on entries tied to one major version, from the versions named in each project's README; tag legend in Footnotes; 4.x documentation links pinned to `/4.14/`.
+- README.md: 46 entries added (40 official pages, posts and files, 6 community repositories), 149 to 194 entries outside Ambassador Blogs; descriptions checked against the page text.
+- README.md: 5 dead documentation links replaced with current pages, 1 redirect updated, the Teams/Shuffle blog post (404) replaced by the current Shuffle integration post, YouTube channel URL updated, Official Ruleset link moved from v4.14.10 to v4.14.11.
+- SIEM Intelligence training removed (page returns 404), recorded in ARCHIVED.md.
+- scripts/update.ts: version tags for new repositories from their README; MAX_REMOVE guard against mass removal; report-only link health check for non-GitHub links and GitLab candidate search; deterministic ordering of discovered repositories; Hardening section routing.
+- .markdownlint-cli2.jsonc: line length rule off for list entries; bare emails wrapped.
+- CONTRIBUTING.md, ARCHITECTURE.md, deploy/README.md: version tag rules, section list, new summary fields and environment variables.

@@ -35,6 +35,8 @@ Repositories of the official `wazuh` organization are curated by hand.
 - Keep it to one sentence. Say what the resource does, not how good it is.
 - Use the correct names: Wazuh, OpenSearch, Kubernetes, Terraform, Ansible, GitHub.
 - Add new entries at the bottom of the matching section.
+- Add a version tag in backticks after the period when the resource is tied to a Wazuh major version, as in ``- 🟡 [Name](https://link) - Description. `4.x` ``. Use `4.x`, `5.x pre-release` (until 5.0 is generally available) or `3.x`, and only when the resource's README, release or documentation names that version. Leave version-independent resources untagged.
+- Resources specific to one major version (release notes, upgrade and migration guides) go under [Wazuh Versions](README.md#wazuh-versions).
 
 ## How to Contribute
 
@@ -56,10 +58,10 @@ One pull request per entry, unless the entries are closely related.
 [`scripts/update.ts`](scripts/update.ts) runs once a day. It:
 
 1. Checks every listed GitHub repository: archived or deleted ones go to `ARCHIVED.md`, renamed ones get the new URL.
-2. Searches GitHub for new repositories that meet the inclusion criteria and appends them to the matching section.
+2. Searches GitHub for new repositories that meet the inclusion criteria, tags them with the Wazuh major versions their README names, and appends them to the matching section.
 3. Rebuilds the [Ambassador Blogs](README.md#ambassador-blogs) section from the official [Wazuh Ambassadors newsroom](https://wazuh.com/newsroom/source/ambassadors/).
 
-The result is checked with `awesome-lint` before it is committed. Automatic additions are reviewed by hand and moved or reworded when needed, so a pull request that improves an automatic entry is welcome.
+It also reports, without changing the list, dead or moved links outside GitHub and candidate projects on GitLab. If more than 5 entries would be removed in one run, nothing is removed and the summary in the job log says why. The result is checked with `awesome-lint` before it is committed. Automatic additions are reviewed by hand and moved or reworded when needed, so a pull request that improves an automatic entry is welcome.
 
 ## Code of Conduct
 
@@ -67,4 +69,4 @@ Be respectful and constructive. Report problems to the maintainer.
 
 ## Maintainer
 
-Adam Pielak ([@adampielak](https://github.com/adampielak)), tick@wazuh.blog.
+Adam Pielak ([@adampielak](https://github.com/adampielak)), <tick@wazuh.blog>.

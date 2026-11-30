@@ -37,6 +37,17 @@ GIT_SSH_COMMAND="ssh -i ~/.ssh/awesome_wazuh_deploy -o IdentitiesOnly=yes" \
 
 The updater works without a GitHub token (search API limit of 10 requests per minute, a run takes about 5 minutes). `GITHUB_TOKEN` in the environment raises the limit; a fine-grained token without any permissions is enough.
 
+Environment variables read by the updater, with defaults: `MIN_STARS` (10), `MAX_AGE_DAYS` (365), `MAX_ADD` (25), `MAX_REMOVE` (5), `MIN_STARS_GITLAB` (3).
+
+## Summary Fields
+
+The updater prints one JSON summary per run to the job log.
+
+- `added`, `archived`, `removed`, `renamed` - changes written to `README.md` and `ARCHIVED.md`; new entries show their version tags.
+- `guard` - set when more than `MAX_REMOVE` repositories look archived or deleted in one run. Nothing is moved; check the GitHub API state by hand.
+- `dead_links`, `moved_links` - non-GitHub links outside the ambassador block (the awesome.re badge excluded) that return 404/410 or redirect to another host. Report only; fix them in a reviewed commit. 401, 403 and 429 are not reported, because many blogs answer automated requests with them.
+- `gitlab_candidates` - GitLab projects with Wazuh in the path or description, at least `MIN_STARS_GITLAB` stars and recent activity, not yet listed. Report only.
+
 ## Operation
 
 ```sh

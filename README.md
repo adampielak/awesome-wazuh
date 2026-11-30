@@ -4,9 +4,14 @@
 
 Documentation, deployment code, rules, integrations, tools and community knowledge for Wazuh. New community repositories are checked daily and added when they meet the [inclusion criteria](CONTRIBUTING.md#inclusion-criteria).
 
+Wazuh 4.14 is the current stable release. Wazuh 5.0 is in pre-release and changes the agent protocol, the analysis engine and the upgrade path, so check the [version tags](#footnotes) before you use a resource. Resources for each major version are collected under Wazuh Versions.
+
 ## Contents
 
 - [Official Documentation](#official-documentation)
+- [Wazuh Versions](#wazuh-versions)
+  - [Wazuh 4.x](#wazuh-4x)
+  - [Wazuh 5.x (Pre-release)](#wazuh-5x-pre-release)
 - [Getting Started](#getting-started)
 - [Setup Guides](#setup-guides)
 - [Deployment](#deployment)
@@ -16,6 +21,7 @@ Documentation, deployment code, rules, integrations, tools and community knowled
   - [Configuration Management](#configuration-management)
   - [Virtual Machines](#virtual-machines)
 - [Rules & Detection](#rules--detection)
+  - [Rule Testing](#rule-testing)
   - [Community Rules](#community-rules)
   - [Vendor-Specific Rules](#vendor-specific-rules)
   - [Detection Modules](#detection-modules)
@@ -26,8 +32,12 @@ Documentation, deployment code, rules, integrations, tools and community knowled
   - [Cloud Platforms](#cloud-platforms)
   - [SOAR](#soar)
   - [Custom Integrations](#custom-integrations)
+- [Architecture & Performance](#architecture--performance)
+- [Hardening](#hardening)
 - [Maintenance](#maintenance)
   - [Backup & Restore](#backup--restore)
+  - [Upgrade & Migration](#upgrade--migration)
+  - [Troubleshooting](#troubleshooting)
   - [Known Issues](#known-issues)
 - [Tools & Utilities](#tools--utilities)
   - [Utilities](#utilities)
@@ -54,6 +64,26 @@ Documentation, deployment code, rules, integrations, tools and community knowled
 - 🟢 [Release Notes](https://documentation.wazuh.com/current/release-notes/index.html) - Version history and changelog.
 - 🟢 [wazuh-documentation](https://github.com/wazuh/wazuh-documentation) - Sphinx source of the official documentation, with a branch for each Wazuh release.
 
+## Wazuh Versions
+
+Links to `documentation.wazuh.com/current/` follow the latest stable release. The entries below are pinned to one major version.
+
+### Wazuh 4.x
+
+Current stable line. The newest release is 4.14.11 (25 November 2026).
+
+- 🟢 [Wazuh 4.14 Documentation](https://documentation.wazuh.com/4.14/index.html) - Documentation pinned to the 4.14 release, independent of what `current` points to. `4.x`
+- 🟢 [4.14.11 Release Notes](https://documentation.wazuh.com/4.14/release-notes/release-4-14-11.html) - Fixes and changes in 4.14.11, the latest 4.x release as of November 2026. `4.x`
+- 🟢 [Upgrade Guide](https://documentation.wazuh.com/4.14/upgrade-guide/index.html) - Upgrade order and procedures for the indexer, server, dashboard and agents within 4.x. `4.x`
+
+### Wazuh 5.x (Pre-release)
+
+Wazuh 5.0 has release candidates only (newest tag v5.0.0-rc2, 30 October 2026) and its documentation is not published yet. Not for production.
+
+- 🟢 [Wazuh 5.0.0-rc2](https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc2) - Release notes: HTTPS transport between agents and manager, the new Wazuh Engine replacing `analysisd`, cluster mode for every installation and enrollment tokens. `5.x pre-release`
+- 🟢 [wazuh-migrate-identity.py](https://github.com/wazuh/wazuh/blob/v5.0.0-rc2/tools/migration/wazuh-migrate-identity.py) - Official script that carries agents, groups, group configuration, the enrollment password and API users from a 4.x manager into a fresh 5.0 installation. `5.x pre-release`
+- 🟢 [wazuh-indexer-security-analytics](https://github.com/wazuh/wazuh-indexer-security-analytics) - Fork of the OpenSearch Security Analytics plugin for the Wazuh indexer (detection rules, findings, alerts), developed on 5.0 branches. `5.x pre-release`
+
 ## Getting Started
 
 - 🟢 [Installation Guide](https://documentation.wazuh.com/current/installation-guide/) - Step-by-step deployment instructions.
@@ -70,17 +100,17 @@ Step-by-step setup walkthroughs for Wazuh installation, configuration, and opera
 
 ### Docker
 
-- 🟢 [Official Docker Guide](https://documentation.wazuh.com/current/installation-guide/docker.html) - Container deployment documentation.
+- 🟢 [Official Docker Guide](https://documentation.wazuh.com/current/deployment-options/docker/index.html) - Container deployment documentation.
 - 🟢 [wazuh-docker](https://github.com/wazuh/wazuh-docker) - Docker Compose files and images for single-node and multi-node stacks.
 - 🟡 [TridentStack/wazuh-docker-secure](https://github.com/TridentStack/wazuh-docker-secure) - Secure Wazuh deployment automation for Docker with enhanced password management, certificate generation, and security hardening.
 
 ### Kubernetes
 
-- 🟢 [Official Kubernetes Guide](https://documentation.wazuh.com/current/installation-guide/kubernetes.html) - Kubernetes cluster deployment.
+- 🟢 [Official Kubernetes Guide](https://documentation.wazuh.com/current/deployment-options/deploying-with-kubernetes/index.html) - Kubernetes cluster deployment.
 - 🟢 [wazuh-kubernetes](https://github.com/wazuh/wazuh-kubernetes) - Kubernetes manifests for a Wazuh cluster.
-- 🟡 [morgoved/wazuh-helm](https://github.com/morgoved/wazuh-helm) - Helm chart for Wazuh.
-- 🟡 [MaximeWewer/wazuh-operator](https://github.com/MaximeWewer/wazuh-operator) - Kubernetes operator for Wazuh.
-- 🟡 [pyToshka/docker-wazuh-agent](https://github.com/pyToshka/docker-wazuh-agent) - Wazuh agent container image with manifests for monitoring Kubernetes clusters (EKS, AKS, GKE).
+- 🟡 [morgoved/wazuh-helm](https://github.com/morgoved/wazuh-helm) - Helm chart for Wazuh. `4.x`
+- 🟡 [MaximeWewer/wazuh-operator](https://github.com/MaximeWewer/wazuh-operator) - Kubernetes operator for Wazuh. `4.x`
+- 🟡 [pyToshka/docker-wazuh-agent](https://github.com/pyToshka/docker-wazuh-agent) - Wazuh agent container image with manifests for monitoring Kubernetes clusters (EKS, AKS, GKE). `4.x`
 
 ### Terraform / OpenTofu
 
@@ -91,9 +121,10 @@ Step-by-step setup walkthroughs for Wazuh installation, configuration, and opera
 ### Configuration Management
 
 - 🟢 [Official Ansible Guide](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html) - Multi-host deployment automation.
-- 🟢 [wazuh-ansible](https://github.com/wazuh/wazuh-ansible) - Ansible roles and playbooks (use release branches for production).
+- 🟢 [wazuh-ansible](https://github.com/wazuh/wazuh-ansible) - Ansible roles and playbooks. The main branch deploys Wazuh 5.0 and later; use the `v4.14.x` tags for 4.x. `4.x` `5.x pre-release`
 - 🟡 [aleemladha/ludus_wazuh_agent](https://github.com/aleemladha/ludus_wazuh_agent) - Ansible role that deploys Wazuh agents to Windows, Debian and Ubuntu hosts on Ludus ranges.
 - 🟢 [wazuh-puppet](https://github.com/wazuh/wazuh-puppet) - Puppet module that installs and configures the Wazuh manager and agent.
+- 🟡 [cisagov/ansible-role-wazuh-agent](https://github.com/cisagov/ansible-role-wazuh-agent) - Ansible role from CISA that installs the Wazuh agent.
 
 ### Virtual Machines
 
@@ -102,26 +133,32 @@ Step-by-step setup walkthroughs for Wazuh installation, configuration, and opera
 ## Rules & Detection
 
 - 🟢 [Rules Documentation](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) - Rule syntax and optimization.
-- 🟢 [Custom Rules Guide](https://documentation.wazuh.com/current/user-manual/ruleset/custom.html) - Writing and testing custom rules.
-- 🟢 [Official Ruleset](https://github.com/wazuh/wazuh/tree/v4.14.10/ruleset) - Default rules, decoders, CDB lists and SCA policies shipped with Wazuh 4.14.
+- 🟢 [Custom Rules Guide](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html) - Writing and testing custom rules.
+- 🟢 [Official Ruleset](https://github.com/wazuh/wazuh/tree/v4.14.11/ruleset) - Default rules, decoders, CDB lists and SCA policies shipped with Wazuh 4.14. `4.x`
+
+### Rule Testing
+
+- 🟢 [Testing Decoders and Rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) - Check custom decoders and rules against sample logs before deployment.
+- 🟢 [wazuh-logtest](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html) - Reference of the tool that runs a log line through decoding and rule matching.
+- 🟢 [wazuh-regex](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-regex.html) - Test OS_Regex patterns used in decoders and rules.
 
 ### Community Rules
 
 General-purpose community rule collections.
 
-- 🟡 [socfortress/Wazuh-Rules](https://github.com/socfortress/Wazuh-Rules) - Community rule collection.
+- 🟡 [socfortress/Wazuh-Rules](https://github.com/socfortress/Wazuh-Rules) - Community rule collection. `4.x`
 - 🟡 [bayusky/wazuh-custom-rules-and-decoders](https://github.com/bayusky/wazuh-custom-rules-and-decoders) - Custom Wazuh decoders and rules.
 - 🟡 [INFOKOM-KI/php2shell-wazuh-rules](https://github.com/INFOKOM-KI/php2shell-wazuh-rules) - Wazuh rules for php2shell exploit detection.
 - 🟡 [theflakes/StoW](https://github.com/theflakes/StoW) - Sigma to Wazuh rule converter.
-- 🟡 [fredycibersec/ENS-Wazuh-integration](https://github.com/fredycibersec/ENS-Wazuh-integration) - ENS (Esquema Nacional de Seguridad, RD 311/2022) compliance integration for Wazuh - SCA policies, detection rules and dashboards.
+- 🟡 [fredycibersec/ENS-Wazuh-integration](https://github.com/fredycibersec/ENS-Wazuh-integration) - ENS (Esquema Nacional de Seguridad, RD 311/2022) compliance integration for Wazuh - SCA policies, detection rules and dashboards. `4.x`
 - 🟡 [shahenwaz/wazuh-security-monitoring](https://github.com/shahenwaz/wazuh-security-monitoring) - A Wazuh SIEM project covering file integrity monitoring, Windows and SSH authentication detection, and security event analysis.
 - 🟡 [alonsobsd/wazuh-freebsd-ruleset](https://github.com/alonsobsd/wazuh-freebsd-ruleset) - Resources for a better integration between FreeBSD and Wazuh SIEM.
 - 🟡 [zshguy/tyrian-detection-pack](https://github.com/zshguy/tyrian-detection-pack) - Compiler from Sigma to Wazuh, Splunk and Sentinel, with a ready SigmaHQ ruleset for Wazuh.
 - 🟡 [heraclescap/sigwaz-cli](https://github.com/heraclescap/sigwaz-cli) - Convert Sigma detection rules to production-ready Wazuh XML. CLI tool with batch processing, ZIP input, field mapping, and config file support.
-- 🟡 [RasheedFarhat/DaC-Pipeline](https://github.com/RasheedFarhat/DaC-Pipeline) - Automated Detection-as-Code (DaC) CI/CD pipeline for validating and programmatically deploying SIEM detection rules via GitHub Actions and the Wazuh API.
-- 🟡 [mym0us3r/COPY-FAIL-Detection-with-Wazuh-4.14.4](https://github.com/k1shlabs/COPY-FAIL-Detection-with-Wazuh-4.14.4) - Detection of the COPY FAIL Linux local privilege escalation (authencesn page cache write) with Wazuh 4.14.4.
+- 🟡 [RasheedFarhat/DaC-Pipeline](https://github.com/RasheedFarhat/DaC-Pipeline) - Automated Detection-as-Code (DaC) CI/CD pipeline for validating and programmatically deploying SIEM detection rules via GitHub Actions and the Wazuh API. `4.x`
+- 🟡 [mym0us3r/COPY-FAIL-Detection-with-Wazuh-4.14.4](https://github.com/k1shlabs/COPY-FAIL-Detection-with-Wazuh-4.14.4) - Detection of the COPY FAIL Linux local privilege escalation (authencesn page cache write) with Wazuh 4.14.4. `4.x`
 - 🟡 [SamsonIdowu/DaC](https://github.com/SamsonIdowu/DaC) - GitHub Actions template that version-controls custom rules and decoders, rejects pull requests that reuse an existing rule ID, and deploys merged rulesets to the Wazuh manager over SSH.
-- 🟡 [phastier/wazuh](https://github.com/phastier/wazuh) - Decoders and rules for Wazuh.
+- 🟡 [phastier/wazuh](https://github.com/phastier/wazuh) - Decoders and rules for Wazuh. `4.x`
 
 ### Vendor-Specific Rules
 
@@ -129,21 +166,32 @@ Decoders and rulesets for specific devices, appliances, and platforms.
 
 - 🟡 [Fortigate Rules & Decoders](https://github.com/alextibor/wazuh-fortigate-rules-decoders) - Fortigate device monitoring.
 - 🟡 [Pi-hole Decoder & Rules](https://github.com/Tomo-9925/wazuh-pi-hole-decoder-and-rules) - Pi-hole DNS sinkhole monitoring and detection.
-- 🟡 [Synology DSM (st0rm-cr0w)](https://github.com/st0rm-cr0w/wazuh-synology-dsm-nas-decoder-and-rules) - Synology DSM decoder and rules.
+- 🟡 [Synology DSM (st0rm-cr0w)](https://github.com/st0rm-cr0w/wazuh-synology-dsm-nas-decoder-and-rules) - Synology DSM decoder and rules. `4.x`
 - 🟡 [Synology DSM (Tomo-9925)](https://github.com/Tomo-9925/wazuh-synology-dsm-decoder-and-rules) - Alternative Synology DSM decoder implementation.
 - 🟡 [Unifi Decoder](https://github.com/EvilForge/wazuh-unifi-decoder) - Ubiquiti Unifi network monitoring.
-- 🟡 [ph0tacular/unifi-wazuh](https://github.com/ph0tacular/unifi-wazuh) - Wazuh decoders and rules for UniFi devices.
-- 🟡 [BeardedTinker/wazuh-homelab-security](https://github.com/BeardedTinker/wazuh-homelab-security) - Practical Wazuh rules and decoders for homelab security (UniFi, Synology DSM, Home Assistant).
-- 🟡 [H2FSpawn/wazuh-mikrotik-decoder](https://github.com/H2FSpawn/wazuh-mikrotik-decoder) - Wazuh decoders and detection rules for MikroTik RouterOS syslog output.
-- 🟡 [xArshh/Wazuh-MikroTik-Integration](https://github.com/xArshh/Wazuh-MikroTik-Integration) - MikroTik RouterOS log decoders and security detection rules for Wazuh + Active Response Shell Code.
+- 🟡 [ph0tacular/unifi-wazuh](https://github.com/ph0tacular/unifi-wazuh) - Wazuh decoders and rules for UniFi devices. `4.x`
+- 🟡 [BeardedTinker/wazuh-homelab-security](https://github.com/BeardedTinker/wazuh-homelab-security) - Practical Wazuh rules and decoders for homelab security (UniFi, Synology DSM, Home Assistant). `4.x`
+- 🟡 [H2FSpawn/wazuh-mikrotik-decoder](https://github.com/H2FSpawn/wazuh-mikrotik-decoder) - Wazuh decoders and detection rules for MikroTik RouterOS syslog output. `4.x`
+- 🟡 [xArshh/Wazuh-MikroTik-Integration](https://github.com/xArshh/Wazuh-MikroTik-Integration) - MikroTik RouterOS log decoders and security detection rules for Wazuh + Active Response Shell Code. `4.x`
+- 🟡 [angolo40/WazuhMikrotik](https://github.com/angolo40/WazuhMikrotik) - Decoders and rules for MikroTik RouterOS logs, including login and logout monitoring. `4.x`
+- 🟡 [tread-lightly/KSC_decoders_and_rules_for_Wazuh](https://github.com/tread-lightly/KSC_decoders_and_rules_for_Wazuh) - Decoders and rules for Kaspersky Security Center syslog events.
 
 ### Detection Modules
 
-- 🟢 [File Integrity Monitoring (FIM)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity-monitoring/index.html) - Detect unauthorized file changes.
+- 🟢 [File Integrity Monitoring (FIM)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html) - Detect unauthorized file changes.
+- 🟢 [Windows Registry Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/windows-registry-monitoring.html) - FIM configuration for Windows Registry keys and values.
 - 🟢 [Vulnerability Detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) - CVE scanning and assessment.
+- 🟢 [Vulnerability Detection, How It Works](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/how-it-works.html) - How package inventory is matched against the Wazuh CTI vulnerability feed.
 - 🟢 [Configuration Assessment (SCA)](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html) - Compliance validation and hardening.
 - 🟢 [Malware Detection](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html) - ClamAV and YARA integration.
+- 🟢 [Detecting Malware Using YARA](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html) - Proof of concept that scans changed files with YARA through FIM and active response.
+- 🟢 [System Calls Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/system-calls-monitoring/how-it-works.html) - Linux system call auditing with the Audit system.
+- 🟢 [System Inventory](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) - Hardware, OS, packages, ports and processes collected from agents.
+- 🟢 [Osquery](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/osquery.html) - Run osquery from the Wazuh agent and collect its results.
+- 🟢 [Command Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/index.html) - Run commands on agents and alert on their output.
+- 🟢 [Monitoring Docker Events](https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-docker.html) - Proof of concept for container lifecycle and action monitoring.
 - 🟢 [Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html) - Automated threat response.
+- 🟢 [Custom Active Response Scripts](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/custom-active-response-scripts.html) - Write your own active response scripts.
 
 ## Integrations
 
@@ -153,9 +201,9 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 
 - 🟢 [Integration with External APIs](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) - Built-in Slack, PagerDuty, Shuffle and custom integrations through the integrator daemon.
 - 🟢 [Email Alerts](https://documentation.wazuh.com/current/user-manual/manager/alert-management.html) - SMTP alert delivery and email reports.
-- 🟡 [shivasairaj/sentinelops-real-time-siem-soc](https://github.com/shivasairaj/sentinelops-real-time-siem-soc) - Real-time SIEM & SOC monitoring platform built using Wazuh, Python Flask, Kali Linux, and Telegram alerting for threat detection and incident monitoring.
-- 🟡 [0xdolan/wazuh-telegram-integration](https://github.com/0xdolan/wazuh-telegram-integration) - Sends Wazuh alerts to Telegram.
-- 🟡 [0xdolan/wazuh-slack-integration](https://github.com/0xdolan/wazuh-slack-integration) - Sends Wazuh alerts to Slack.
+- 🟡 [shivasairaj/sentinelops-real-time-siem-soc](https://github.com/shivasairaj/sentinelops-real-time-siem-soc) - Real-time SIEM & SOC monitoring platform built using Wazuh, Python Flask, Kali Linux, and Telegram alerting for threat detection and incident monitoring. `4.x`
+- 🟡 [0xdolan/wazuh-telegram-integration](https://github.com/0xdolan/wazuh-telegram-integration) - Sends Wazuh alerts to Telegram. `4.x`
+- 🟡 [0xdolan/wazuh-slack-integration](https://github.com/0xdolan/wazuh-slack-integration) - Sends Wazuh alerts to Slack. `4.x`
 
 ### Ticketing
 
@@ -166,17 +214,24 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 
 - 🟢 [VirusTotal](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html) - File hash enrichment for FIM events.
 - 🟢 [CDB Lists](https://documentation.wazuh.com/current/user-manual/ruleset/cdb-list.html) - Custom threat intelligence lists.
+- 🟢 [Blocking a Known Malicious Actor](https://documentation.wazuh.com/current/proof-of-concept-guide/block-malicious-actor-ip-reputation.html) - Proof of concept that blocks IP addresses from a reputation list with a CDB list and active response.
+- 🟢 [Introducing Wazuh CTI](https://wazuh.com/blog/introducing-wazuh-cti/) - The Wazuh threat intelligence service behind vulnerability detection.
+- 🟢 [Real-Time Threat Correlation with OpenCTI](https://wazuh.com/blog/real-time-threat-correlation-with-wazuh-and-opencti/) - Matching Wazuh events against OpenCTI indicators.
+- 🟡 [misje/opencti-wazuh-connector](https://github.com/misje/opencti-wazuh-connector) - OpenCTI connector that searches Wazuh alerts for indicators and creates sightings.
+- 🟡 [Lariinz/Alienvault-OTX-Wazuh](https://github.com/Lariinz/Alienvault-OTX-Wazuh) - Integration script that checks alert indicators against AlienVault OTX.
 
 ### Cloud Platforms
 
-- 🟢 [Amazon Web Services](https://documentation.wazuh.com/current/cloud-security/aws/index.html) - CloudTrail, GuardDuty, Security Hub, Macie and Security Lake.
+- 🟢 [Amazon Web Services](https://documentation.wazuh.com/current/cloud-security/amazon/index.html) - CloudTrail, GuardDuty, Security Hub, Macie and Security Lake.
 - 🟢 [Microsoft Azure](https://documentation.wazuh.com/current/cloud-security/azure/index.html) - Log Analytics, Microsoft Graph and Intune.
 - 🟢 [Google Cloud](https://documentation.wazuh.com/current/cloud-security/gcp/index.html) - Pub/Sub and Cloud Storage integration.
+- 🟢 [Microsoft 365](https://documentation.wazuh.com/current/cloud-security/office365/monitoring-office365-activity.html) - Office 365 audit logs through the Management Activity API.
+- 🟢 [GitHub](https://documentation.wazuh.com/current/cloud-security/github/monitoring-github-activity.html) - Audit logs of GitHub organizations.
 
 ### SOAR
 
 - 🟡 [Shuffle SOAR](https://shuffler.io/) - Open source SOAR with Wazuh support.
-- 🟢 [Shuffle + Teams Integration](https://wazuh.com/blog/integrating-wazuh-with-microsoft-teams-using-shuffle/) - SOAR-based Teams alerting.
+- 🟢 [Wazuh Integration with Shuffle](https://wazuh.com/blog/wazuh-integration-with-shuffle/) - Forwarding selected alerts to Shuffle workflows through the built-in integration.
 - 🟡 [Automated Threat Detection & Response (Medium)](https://medium.com/@naseefhussain83/automated-threat-detection-response-using-wazuh-shuffle-777bee8370fc) - Wazuh and Shuffle threat response automation.
 - 🟡 [socfortress/CoPilot](https://github.com/socfortress/CoPilot) - Open source SOC platform, in beta, that manages Wazuh, Graylog, Velociraptor and Grafana from one interface.
 
@@ -192,15 +247,47 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 - 🟡 [wazuh-nmap](https://github.com/juaromu/wazuh-nmap) - Nmap network scan integration.
 - 🟡 [lex-org/wazuh-tenant-orchestrator](https://github.com/lex-org/wazuh-tenant-orchestrator) - Automated multi-tenant provisioning for Wazuh SIEM.
 - 🟡 [initiativa/wazuh](https://github.com/initiativa/wazuh) - GLPI plugin to integrate Wazuh.
+- 🟢 [Network IDS Integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html) - Proof of concept that collects Suricata alerts through the Wazuh agent.
+
+## Architecture & Performance
+
+Scaling, clustering and tuning of the central components.
+
+- 🟢 [Wazuh Server Cluster](https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/index.html) - Master and worker nodes, synchronization and agent distribution.
+- 🟢 [Load Balancers](https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/load-balancers.html) - Spreading agent connections across cluster nodes.
+- 🟢 [cluster_control](https://documentation.wazuh.com/current/user-manual/reference/tools/cluster-control.html) - Command line tool to inspect cluster nodes, agents and synchronization.
+- 🟢 [Wazuh Indexer Tuning](https://documentation.wazuh.com/current/user-manual/wazuh-indexer/wazuh-indexer-tuning.html) - Memory, shards and replicas for the indexer.
+- 🟢 [Index Lifecycle Management](https://documentation.wazuh.com/current/user-manual/wazuh-indexer-cluster/index-lifecycle-management.html) - Retention and rollover policies for alert indices.
+
+## Hardening
+
+Securing Wazuh itself and using it to harden endpoints.
+
+- 🟢 [Securing the Wazuh Server API](https://documentation.wazuh.com/current/user-manual/api/securing-api.html) - Credentials, certificates and access settings for the server API.
+- 🟢 [Securing the Wazuh Indexer API](https://documentation.wazuh.com/current/user-manual/indexer-api/securing-indexer-api.html) - Users, passwords and access control for the indexer API.
+- 🟢 [Automating Linux Endpoint Hardening](https://wazuh.com/blog/automating-linux-endpoint-hardening-with-wazuh/) - CIS benchmark checks with SCA and scripted remediation on Linux.
+- 🟢 [Automating Windows Endpoint Hardening](https://wazuh.com/blog/automating-windows-endpoint-hardening-with-wazuh/) - CIS benchmark checks with SCA and scripted remediation on Windows.
 
 ## Maintenance
 
 ### Backup & Restore
 
-- 🟢 [Creating a Backup of Central Components](https://documentation.wazuh.com/current/migration-guide/files-backup/creating/wazuh-central-components.html) - Official guide: directories to back up (`/etc/wazuh-indexer/`, `/var/ossec/etc/`, certificates) using `rsync` and `tar`.
+- 🟢 [Creating a Backup of Central Components](https://documentation.wazuh.com/current/migration-guide/creating/wazuh-central-components.html) - Official guide: directories to back up (`/etc/wazuh-indexer/`, `/var/ossec/etc/`, certificates) using `rsync` and `tar`.
 - 🟢 [Restoring Central Components](https://documentation.wazuh.com/current/migration-guide/restoring/wazuh-central-components.html) - Step-by-step restore for single node and multi-node cluster.
 - 🟢 [Index Backup Management](https://wazuh.com/blog/index-backup-management/) - OpenSearch snapshots for alert data: filesystem, S3, Azure, GCS and SLM automation.
 - 🟡 [Snapshot and Restore, Practical Guide](https://sobanmalikk.medium.com/snapshot-and-restore-configuration-in-wazuh-addb9ac3180e) - `path.repo` configuration, snapshots via CLI and Dashboard UI, cron automation.
+
+### Upgrade & Migration
+
+- 🟢 [Migrating Wazuh Indices](https://documentation.wazuh.com/current/user-manual/wazuh-indexer/migrating-wazuh-indices.html) - Moving alert indices to another indexer cluster.
+- 🟢 [Upgrade Troubleshooting](https://documentation.wazuh.com/current/upgrade-guide/troubleshooting.html) - Known problems during upgrades and how to fix them.
+
+The Wazuh Versions section has the 4.x upgrade guide and the 4.x to 5.0 migration script.
+
+### Troubleshooting
+
+- 🟢 [Wazuh Dashboard Troubleshooting](https://documentation.wazuh.com/current/user-manual/wazuh-dashboard/troubleshooting.html) - Common dashboard errors and their causes.
+- 🟢 [verify-agent-conf](https://documentation.wazuh.com/current/user-manual/reference/tools/verify-agent-conf.html) - Validate centralized `agent.conf` files before agents pull them.
 
 ### Known Issues
 
@@ -236,23 +323,23 @@ Then reload: `systemctl daemon-reload`. If the indexer still needs extra time to
 - 🟡 [Wazuh Auto-Generator](https://github.com/21Yeet21/wazuh-auto-generator) - Generate decoders and rules from raw log samples using deterministic pattern analysis, with bulk log analysis and in-app field extraction simulation.
 - 🟡 [BeardedTinker/ha-wazuh-agent-addon](https://github.com/BeardedTinker/ha-wazuh-agent-addon) - Home Assistant Add-on running Wazuh Agent for shipping HA logs to Wazuh Manager.
 - 🟡 [autonubil/go-wazuh](https://github.com/autonubil/go-wazuh) - Go client for the Wazuh REST API.
-- 🟡 [mrtc0/wazuh-ruby-client](https://github.com/mrtc0/wazuh-ruby-client) - Wazuh API client for Ruby.
-- 🟡 [zbalkan/rulevis](https://github.com/zbalkan/rulevis) - Renders a Wazuh ruleset as an interactive force-directed graph.
+- 🟡 [mrtc0/wazuh-ruby-client](https://github.com/mrtc0/wazuh-ruby-client) - Wazuh API client for Ruby. `3.x`
+- 🟡 [zbalkan/rulevis](https://github.com/zbalkan/rulevis) - Renders a Wazuh ruleset as an interactive force-directed graph. `4.x`
 - 🟡 [zbalkan/wazuhevtx](https://github.com/zbalkan/wazuhevtx) - A Python tool that parses EVTX files and converts them into JSON formatted logs mimicking Wazuh agent behavior in version 4.x.
-- 🟡 [xrisbarney/Wazuh-alert-manager](https://github.com/xrisbarney/Wazuh-alert-manager) - Wazuh dashboard plugin that adds alert triage (status, assignee, comments), case management with evidence tracking and attack-path graphs, automation rules and reporting on top of Wazuh 4.12 to 4.14, keeping the native alert indices read-only.
+- 🟡 [xrisbarney/Wazuh-alert-manager](https://github.com/xrisbarney/Wazuh-alert-manager) - Wazuh dashboard plugin that adds alert triage (status, assignee, comments), case management with evidence tracking and attack-path graphs, automation rules and reporting on top of Wazuh 4.12 to 4.14, keeping the native alert indices read-only. `4.x`
 - 🟢 [wazuh-dashboard-plugins](https://github.com/wazuh/wazuh-dashboard-plugins) - Source of the Wazuh plugins for the Wazuh dashboard.
 
 ### AI & MCP
 
-- 🟡 [MCP Server Wazuh](https://github.com/gbrigandi/mcp-server-wazuh) - Model Context Protocol server for Wazuh.
-- 🟡 [Wazuh MCP Server](https://github.com/gensecaihq/Wazuh-MCP-Server) - Alternative MCP implementation.
+- 🟡 [MCP Server Wazuh](https://github.com/gbrigandi/mcp-server-wazuh) - Model Context Protocol server for Wazuh. `4.x`
+- 🟡 [Wazuh MCP Server](https://github.com/gensecaihq/Wazuh-MCP-Server) - Alternative MCP implementation. `4.x`
 - 🟡 [zhadyz/AI_SOC](https://github.com/zhadyz/AI_SOC) - Open-source AI-augmented Security Operations Center using LLMs + Multi-Agent Orchestration | Foundation-Sec-8B | Wazuh | TheHive | RAG.
 - 🟡 [INFOKOM-KI/Wazuh-MCP-Server](https://github.com/INFOKOM-KI/Wazuh-MCP-Server) - MCP server for SOC automation with Wazuh.
 - 🟡 [socfortress/wazuh-mcp-server](https://github.com/socfortress/wazuh-mcp-server) - MCP server for the Wazuh manager API.
 - 🟡 [soctalk/soctalk](https://github.com/soctalk/soctalk) - AI-powered multi-tenant SOC automation agent using LangGraph with Wazuh, Cortex, TheHive & MISP integration.
-- 🟡 [gensecaihq/Wazuh-Autopilot](https://github.com/gensecaihq/Wazuh-Autopilot) - Agentic SOC for Wazuh built on Strands Agents that triages, investigates and plans response through the Wazuh MCP server.
+- 🟡 [gensecaihq/Wazuh-Autopilot](https://github.com/gensecaihq/Wazuh-Autopilot) - Agentic SOC for Wazuh built on Strands Agents that triages, investigates and plans response through the Wazuh MCP server. `4.x`
 - 🟡 [octopus237/Agentic-AI](https://github.com/octopus237/Agentic-AI) - An Agentic AI with correlation capabilities for Wazuh SIEM XDR deployment.
-- 🟡 [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) - MCP server that connects LLMs to Wazuh for natural language threat hunting, alert analysis and compliance checks.
+- 🟡 [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) - MCP server that connects LLMs to Wazuh for natural language threat hunting, alert analysis and compliance checks. `4.x` `5.x pre-release`
 
 ## Compliance
 
@@ -265,14 +352,15 @@ Map Wazuh capabilities to regulatory frameworks.
 - 🟢 [HIPAA](https://documentation.wazuh.com/current/compliance/hipaa/index.html) - Healthcare data protection.
 - 🟢 [NIST 800-53](https://documentation.wazuh.com/current/compliance/nist/index.html) - Federal security controls.
 - 🟢 [TSC (SOC 2)](https://documentation.wazuh.com/current/compliance/tsc/index.html) - Trust Services Criteria.
+- 🟢 [Creating Custom SCA Policies](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html) - Writing your own configuration checks in the SCA policy format.
+- 🟢 [Monitoring Execution of Malicious Commands](https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html) - Proof of concept that audits commands run by users on Linux endpoints.
 
 ## Training & Certification
 
 - 🟢 [Official Training Courses](https://wazuh.com/services/training-courses/) - Authorized courses from the Wazuh team.
-- 🟡 [YouTube Tutorials](https://www.youtube.com/c/WazuhProject) - Official video guides.
+- 🟢 [YouTube Channel](https://www.youtube.com/@wazuh) - Official video guides and webinars.
 - 🟡 [Udemy - Complete Wazuh Course](https://www.udemy.com/course/complete-wazuh-course/) - Beginner to advanced.
 - 🟡 [initMAX - Wazuh Training](https://www.initmax.com/wazuh-training/) - Certified Wazuh Professional credential.
-- 🟡 [SIEM Intelligence - Certified Wazuh Administrator](https://www.siemintelligence.com/wazuh-admin-training) - CWA credential.
 - 🟡 [PacktPublishing/Security-Monitoring-using-Wazuh](https://github.com/PacktPublishing/Security-Monitoring-using-Wazuh) - Security Monitoring using Wazuh, published by Packt.
 
 ## Guides & Tutorials
@@ -288,10 +376,11 @@ Community-contributed guides for specific use cases and advanced configurations.
 - 🟡 [Local Ollama in the Wazuh Dashboard](https://blog.pytoshka.me/en/post/local-ollama-in-the-wazuh-dashboard-for-llm-powered-insights/) - LLM-powered alert insights using a local Ollama instance embedded in the Wazuh Dashboard.
 - 🟡 [Wazuh + AWS Bedrock + MCP (Part 1)](https://blog.pytoshka.me/en/post/wazuh-aws-bedrock-mcp-part-1/) - Integrating Wazuh with AWS Bedrock and Model Context Protocol for AI-driven security analysis.
 - 🟡 [Wazuh + AWS Bedrock + MCP (Part 2)](https://blog.pytoshka.me/en/post/wazuh-aws-bedrock-mcp-part-2/) - Advanced configuration and use cases for Wazuh + AWS Bedrock + MCP integration.
+- 🟢 [Leveraging LLMs for Alert Enrichment](https://documentation.wazuh.com/current/proof-of-concept-guide/leveraging-llms-for-alert-enrichment.html) - Official proof of concept that adds LLM-generated context to alerts.
 
 ### Detection & Response
 
-- 🟡 [SOAR Flow Guide](https://github.com/malwarekid/SOAR-Flow) - SOAR orchestration and automation patterns.
+- 🟡 [SOAR Flow Guide](https://github.com/malwarekid/SOAR-Flow) - SOAR orchestration and automation patterns. `4.x`
 - 🟡 [Bruteforce Detection Guide](https://github.com/hasanaijaz/Wazuh-SIEM-Bruteforce-Detection) - Detecting and responding to brute force attacks.
 - 🟡 [Ahmed-Emad-Nasr/Malware-Analysis-and-Prevention-Strategy](https://github.com/Ahmed-Emad-Nasr/Malware-Analysis-and-Prevention-Strategy) - Malware Analysis and Prevention Strategy (Wazuh SIEM, VirusTotal, Static and Dynamic Malware Analysis).
 - 🟡 [AbstractionsLab/idps-escape](https://github.com/AbstractionsLab/idps-escape) - IDPS-ESCAPE: Intrusion Detection and Prevention System - Enhanced Security through a Cooperative Anomaly Prediction Engine.
@@ -299,6 +388,7 @@ Community-contributed guides for specific use cases and advanced configurations.
 ### Labs
 
 Home labs and SOC lab builds with Wazuh.
+
 - 🟡 [0xMR007/Lab4PurpleSec](https://github.com/0xMR007/Lab4PurpleSec) - Purple team homelab with a vulnerable Active Directory (GOAD), a Docker web DMZ, pfSense and Suricata.
 - 🟡 [AJahmadcyber/homelab-mdr](https://github.com/AJahmadcyber/homelab-mdr) - Open-source MDR home lab - Wazuh, TheHive, Cortex, n8n, pfSense+Suricata. Portfolio project mapped to MITRE ATT&CK.
 - 🟡 [M-med/Active-Directory-Simulation-Attack-](https://github.com/M-med/Active-Directory-Simulation-Attack-) - Purple team lab simulating Active Directory attacks (Kerberoasting, BloodHound, lateral movement) and the matching hardening.
@@ -307,11 +397,12 @@ Home labs and SOC lab builds with Wazuh.
 - 🟡 [Atlantium-AI/wazuh-n8n-lab-setup](https://github.com/Atlantium-AI/wazuh-n8n-lab-setup) - Files and scripts to set up a Wazuh and n8n lab.
 - 🟡 [HK101-cyber/soc-home-lab](https://github.com/HK101-cyber/soc-home-lab) - SOC home lab with ELK, Splunk and Wazuh: detection rules, threat hunting, attack simulations and dashboards.
 - 🟡 [UsmanPrime/Wazuh-Setup](https://github.com/UsmanPrime/Wazuh-Setup) - Step-by-step Wazuh home lab from the official OVA, including hypervisor networking and tuning for low-RAM systems.
-- 🟡 [p3nix/malware-hub-honeynet](https://github.com/p3nix/malware-hub-honeynet) - Internet-facing honeynet: T-Pot, Wazuh, Zeek/Suricata, Telegram + VirusTotal alerting and a sandboxed malware pipeline into a REMnux vault.
+- 🟡 [p3nix/malware-hub-honeynet](https://github.com/p3nix/malware-hub-honeynet) - Internet-facing honeynet: T-Pot, Wazuh, Zeek/Suricata, Telegram + VirusTotal alerting and a sandboxed malware pipeline into a REMnux vault. `4.x`
 - 🟡 [Zep11/Home-SOC-Lab-Wazuh](https://github.com/Zep11/Home-SOC-Lab-Wazuh) - Home SOC lab for detection engineering, log analysis and threat hunting with Wazuh, Sysmon and MITRE ATT&CK.
-- 🟡 [tofan0810/Wazuh-SOC-lab](https://github.com/tofan0810/Wazuh-SOC-lab) - SOC and SOAR lab with Wazuh 4.14, Suricata, Sysmon, n8n, Telegram ChatOps and Jira Cloud.
+- 🟡 [tofan0810/Wazuh-SOC-lab](https://github.com/tofan0810/Wazuh-SOC-lab) - SOC and SOAR lab with Wazuh 4.14, Suricata, Sysmon, n8n, Telegram ChatOps and Jira Cloud. `4.x`
 - 🟡 [pho5nix/Red-Threat-Redemption-SIEM](https://github.com/pho5nix/Red-Threat-Redemption-SIEM) - Debian 13 SIEM build with Elasticsearch, Kibana, Filebeat, Vector, Wazuh manager, Zeek and pfSense/Suricata integration.
 - 🟡 [manishrawat21/soc-automation-lab](https://github.com/manishrawat21/soc-automation-lab) - Documented SOC automation workflow using Wazuh, N8N, Caldera, and Velociraptor.
+- 🟡 [Francis206/wazuh-ai-soc-azure](https://github.com/Francis206/wazuh-ai-soc-azure) - SOC lab on Azure that pairs Wazuh with fine-tuned LLMs for alert triage.
 
 ### General
 
@@ -469,10 +560,11 @@ This repository includes deployment templates and examples:
 
 Suggestions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first, then open a pull request or an [issue](https://github.com/adampielak/awesome-wazuh/issues). Entries that should not be added by the daily update go to [`data/excluded.txt`](data/excluded.txt).
 
-Maintained by Adam Pielak ([@adampielak](https://github.com/adampielak), tick@wazuh.blog).
+Maintained by Adam Pielak ([@adampielak](https://github.com/adampielak), <tick@wazuh.blog>).
 
 ## Footnotes
 
 - 🟢 = official Wazuh resource, 🟡 = community resource.
+- Version tags: `4.x`, `5.x pre-release` or `3.x` (legacy) mark the Wazuh major versions a resource names or is pinned to. Tags on community repositories come from the versions their README names and are not a compatibility guarantee. An entry without a tag is not tied to one version, or its version is not confirmed.
 - Repositories that were archived or deleted are moved to [ARCHIVED.md](ARCHIVED.md).
 - This list is a fork of [TTlab-Research/awesome-wazuh](https://github.com/TTlab-Research/awesome-wazuh), started by Franco Tampieri ([TTlab](https://ttlab.it/)). Thank you for the original list and the research behind it.

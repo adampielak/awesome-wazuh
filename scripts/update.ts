@@ -1,10 +1,13 @@
 #!/usr/bin/env bun
 // Daily maintenance of README.md:
 //  1. discover new Wazuh-related GitHub repositories and append them to the matching section,
+//     tagged with the Wazuh major versions their README names,
 //  2. move listed repositories that were archived or deleted to ARCHIVED.md, follow renames,
-//  3. refresh the Wazuh Ambassador blog list from the official Wazuh newsroom.
+//  3. refresh the Wazuh Ambassador blog list from the official Wazuh newsroom,
+//  4. report (never edit) dead or redirected non-GitHub links and GitLab candidates for review.
 // Usage: bun scripts/update.ts [--dry-run] [--repo-dir <path>]
-// Env: GITHUB_TOKEN (optional, raises API limits), MIN_STARS (10), MAX_AGE_DAYS (365), MAX_ADD (25)
+// Env: GITHUB_TOKEN (optional, raises API limits), MIN_STARS (10), MAX_AGE_DAYS (365), MAX_ADD (25),
+//      MAX_REMOVE (5), MIN_STARS_GITLAB (3)
 
 import { lookup } from "node:dns/promises";
 import { parseArgs } from "node:util";
@@ -12,6 +15,12 @@ import { parseArgs } from "node:util";
 const MIN_STARS = Number(process.env.MIN_STARS ?? 10);
 const MAX_AGE_DAYS = Number(process.env.MAX_AGE_DAYS ?? 365);
 const MAX_ADD = Number(process.env.MAX_ADD ?? 25);
+// More archived or deleted repositories than this in one run is more likely an API
+// fault than reality: nothing is moved and the run says so.
+const MAX_REMOVE = Number(process.env.MAX_REMOVE ?? 5);
+const MIN_STARS_GITLAB = Number(process.env.MIN_STARS_GITLAB ?? 3);
+// Wazuh 5.0 has only prereleases (newest v5.0.0-rc2, 2026-10-30). Set to false at GA.
+const WAZUH5_PRERELEASE = true;
 const TOKEN = process.env.GITHUB_TOKEN ?? "";
 const UA = "awesome-wazuh-updater (+https://github.com/adampielak/awesome-wazuh)";
 
@@ -35,6 +44,7 @@ const ROUTES: { heading: string; re: RegExp }[] = [
   { heading: "## Training & Certification", re: /\b(book|packt|course|udemy|certification|exam prep)\b/i },
   { heading: "### Vendor-Specific Rules", re: /\b(rules?|decoders?|ruleset)\b.*\b(fortigate|fortinet|pfsense|opnsense|mikrotik|cisco|palo ?alto|sophos|synology|unifi|pi-?hole|checkpoint|juniper|f5|citrix|vmware|esxi|proxmox|office ?365|m365|azure ad|entra|okta|cloudflare|nginx|apache|iis|postgres|mysql|mssql|oracle|sap|zimbra|exchange|kaspersky|eset|bitdefender|crowdstrike|defender|suricata|zeek|snort|modsecurity|wordpress)\b|\b(fortigate|fortinet|pfsense|opnsense|mikrotik|cisco|palo ?alto|sophos|synology|unifi|pi-?hole|checkpoint|juniper|esxi|proxmox|office ?365|m365|okta|zimbra|kaspersky|eset|bitdefender|crowdstrike|modsecurity)\b.*\b(rules?|decoders?|ruleset)\b/i },
   { heading: "### Labs", re: /\b(home ?lab|homelab|soc ?lab|labs?|cyber ?range|soc[- ](project|environment|stack|in[- ]a[- ]box)|attack simulation|purple team)\b/i },
+  { heading: "## Hardening", re: /\b(hardening|cis[- ]benchmarks?|cis-cat|stig)\b/i },
   { heading: "### AI & MCP", re: /\b(mcp|model context protocol|llm|ollama|openai|gpt|langchain|ai[- ]agent|chatbot|copilot|\bai\b)/i },
   { heading: "### Docker", re: /\b(docker|compose|containers?|podman)\b/i },
   { heading: "### Kubernetes", re: /\b(kubernetes|k8s|helm|openshift|eks|aks|gke)\b/i },
@@ -165,7 +175,35 @@ function cleanDescription(raw: string | null): string | null {
   return d;
 }
 
-const entry = (r: Repo, desc: string) => `- 🟡 [${r.full_name}](${r.html_url}) - ${desc}`;
+// ---------- Wazuh version classification ----------
+
+// "Wazuh 4.14", "wazuh-manager:4.9.2", "Wazuh v4.x", "Wazuh version 5.0": the version
+// must follow "wazuh" directly or through a component word, so "Wazuh client for
+// Python 3.10" is not read as Wazuh 3.
+const VERSION_RE = /\bwazuh(?:[\s:_\/()-]+(?:manager|agent|server|indexer|dashboard|version|release|docker|image))*[\s:_\/@()-]*v?([345])\.(\d{1,2}|x)\b/gi;
+
+// Major versions named in a text, as tags. 3.x next to 4.x is a history note
+// ("migrated from 3.13"), so it is dropped.
+function wazuhVersions(text: string): string[] {
+  const majors = new Set<string>();
+  for (const m of text.matchAll(VERSION_RE)) majors.add(m[1]);
+  if (majors.has("4")) majors.delete("3");
+  return [...majors].sort().map((v) => (v === "5" && WAZUH5_PRERELEASE ? "5.x pre-release" : `${v}.x`));
+}
+
+const versionSuffix = (tags: string[]) => tags.map((t) => ` \`${t}\``).join("");
+
+async function readmeText(fullName: string): Promise<string> {
+  // Untrusted content: only matched against VERSION_RE, never copied into the list.
+  const res = await fetch(`https://api.github.com/repos/${fullName}/readme`, {
+    headers: { Accept: "application/vnd.github.raw", "User-Agent": UA, ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) },
+    signal: AbortSignal.timeout(20_000),
+  }).catch(() => null);
+  if (!res?.ok) return "";
+  return (await res.text()).slice(0, 200_000);
+}
+
+const entry = (r: Repo, desc: string, tags: string[] = []) => `- 🟡 [${r.full_name}](${r.html_url}) - ${desc}${versionSuffix(tags)}`;
 
 function route(r: Repo): string {
   const hay = `${r.full_name.split("/")[1].replace(/[-_]/g, " ")} ${r.description ?? ""} ${(r.topics ?? []).join(" ")}`;
@@ -198,10 +236,88 @@ async function discover(listed: Set<string>, excluded: Set<string>) {
     // A topic alone is not enough: generic security projects tag themselves with wazuh.
     if (!/wazuh/i.test(`${r.full_name} ${r.description}`)) { skip("wazuh only in topics"); continue; }
     if (isOffensive(r.description ?? "")) { skip("offensive tooling"); continue; }
-    picked.push({ repo: r, desc, heading: route(r) });
+    picked.push({ repo: r, desc, heading: route(r), tags: [] as string[] });
   }
   log(`discovery: ${picked.length} new, skipped ${JSON.stringify(skipped)}`);
-  return picked.slice(0, MAX_ADD);
+  // Same input, same order: stars, then name.
+  picked.sort((a, b) => b.repo.stargazers_count - a.repo.stargazers_count || a.repo.full_name.localeCompare(b.repo.full_name, "en"));
+  const out = picked.slice(0, MAX_ADD);
+  for (const p of out) {
+    p.tags = wazuhVersions(`${p.repo.description ?? ""}\n${await readmeText(p.repo.full_name)}`);
+    await sleep(500);
+  }
+  return out;
+}
+
+// ---------- GitLab candidates (report only) ----------
+
+type GitLabProject = { path_with_namespace: string; web_url: string; description: string | null; star_count: number; last_activity_at: string; archived?: boolean; forked_from_project?: unknown };
+
+// GitLab projects get far fewer stars than GitHub ones and the search returns many
+// mirrors, so candidates are listed in the run summary for review, never added.
+function gitlabCandidates(projects: GitLabProject[], listedText: string, excluded: Set<string>, now = Date.now()): string[] {
+  const since = now - MAX_AGE_DAYS * 86_400_000;
+  return projects
+    .filter((p) => p.star_count >= MIN_STARS_GITLAB && !p.archived && !p.forked_from_project)
+    .filter((p) => Date.parse(p.last_activity_at) >= since)
+    .filter((p) => /wazuh/i.test(`${p.path_with_namespace} ${p.description ?? ""}`) && !/\bmirror\b/i.test(p.description ?? ""))
+    .filter((p) => !excluded.has(p.path_with_namespace.toLowerCase()) && !listedText.includes(p.web_url.toLowerCase()))
+    .sort((a, b) => b.star_count - a.star_count || a.path_with_namespace.localeCompare(b.path_with_namespace, "en"))
+    .map((p) => `${p.web_url} (${p.star_count} stars)`);
+}
+
+async function gitlabSearch(): Promise<GitLabProject[]> {
+  const out: GitLabProject[] = [];
+  for (let page = 1; page <= 5; page++) {
+    const res = await fetch(`https://gitlab.com/api/v4/projects?search=wazuh&order_by=star_count&sort=desc&archived=false&per_page=100&page=${page}`, {
+      headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30_000),
+    }).catch(() => null);
+    if (!res?.ok) { log(`gitlab: search page ${page} returned ${res?.status ?? "no answer"}`); break; }
+    const items = (await res.json()) as GitLabProject[];
+    out.push(...items);
+    if (items.length < 100 || items.every((p) => p.star_count < MIN_STARS_GITLAB)) break;
+    await sleep(1_000);
+  }
+  return out;
+}
+
+// ---------- non-GitHub link health (report only) ----------
+
+// Links outside github.com and the ambassador block. A 404 or 410 is reported as dead;
+// 401, 403, 429 and 5xx are anti-bot or transient answers and are not reported.
+function externalLinks(md: string): string[] {
+  const b = md.indexOf(AMB_BEGIN), e = md.indexOf(AMB_END);
+  const body = b >= 0 && e > b ? md.slice(0, b) + md.slice(e) : md;
+  const urls = [...body.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]).filter((u) => !/^https:\/\/(github\.com\/|awesome\.re)/.test(u));
+  return [...new Set(urls)].sort();
+}
+
+function classifyLink(url: string, status: number, finalUrl: string): "dead" | "moved" | null {
+  if (status === 404 || status === 410) return "dead";
+  if (status >= 200 && status < 300 && finalUrl) {
+    const a = new URL(url), f = new URL(finalUrl);
+    const strip = (h: string) => h.replace(/^www\./, "");
+    if (strip(a.hostname) !== strip(f.hostname)) return "moved";
+  }
+  return null;
+}
+
+async function checkExternal(urls: string[]) {
+  const dead: string[] = [], moved: string[] = [];
+  const ua = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36" };
+  const queue = [...urls];
+  const worker = async () => {
+    for (let u = queue.shift(); u; u = queue.shift()) {
+      let res = await fetch(u, { method: "HEAD", redirect: "follow", headers: ua, signal: AbortSignal.timeout(20_000) }).catch(() => null);
+      if (res && res.status >= 400) res = await fetch(u, { redirect: "follow", headers: ua, signal: AbortSignal.timeout(20_000) }).catch(() => null);
+      if (!res) { log(`links: ${u} did not answer`); continue; }
+      const verdict = classifyLink(u, res.status, res.url);
+      if (verdict === "dead") dead.push(u);
+      if (verdict === "moved") moved.push(`${u} -> ${res.url}`);
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  return { dead: dead.sort(), moved: moved.sort() };
 }
 
 // ---------- step 2: health of listed repositories ----------
@@ -371,7 +487,11 @@ async function main() {
   );
   const listed = listedRepos(md0);
   let lines = md0.split("\n");
-  const summary = { added: [] as string[], archived: [] as string[], removed: [] as string[], renamed: [] as string[], ambassadors: 0 };
+  const summary = {
+    added: [] as string[], archived: [] as string[], removed: [] as string[], renamed: [] as string[], ambassadors: 0,
+    // Report only, for review by hand: nothing below changes README.md.
+    guard: null as string | null, dead_links: [] as string[], moved_links: [] as string[], gitlab_candidates: [] as string[],
+  };
 
   // Step 2 first, so a rename is not rediscovered as a new repository.
   const health = await checkListed([...listed]);
@@ -382,7 +502,12 @@ async function main() {
     summary.renamed.push(`${from} -> ${to}`);
 }
 const moved: { line: string; why: string }[] = [];
-for (const [keys, why] of [[health.archived, "archived"], [health.gone, "removed"]] as const) {
+const toMove = health.archived.length + health.gone.length;
+if (toMove > MAX_REMOVE) {
+  summary.guard = `${toMove} repositories reported archived or deleted (limit ${MAX_REMOVE}), nothing moved: ${[...health.archived, ...health.gone].join(", ")}`;
+  log(`guard: ${summary.guard}`);
+}
+for (const [keys, why] of (toMove > MAX_REMOVE ? [] : [[health.archived, "archived"], [health.gone, "removed"]]) as [string[], string][]) {
   for (const k of keys) {
     const re = new RegExp(`\\]\\(https://github\\.com/${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?\\)`, "i");
     const idx = lines.findIndex((l) => /^- /.test(l) && re.test(l));
@@ -393,12 +518,17 @@ for (const [keys, why] of [[health.archived, "archived"], [health.gone, "removed
   }
 }
 
-for (const { repo, desc, heading } of await discover(listed, excluded)) {
+for (const { repo, desc, heading, tags } of await discover(listed, excluded)) {
   const at = insertionLine(lines, heading);
   if (at < 0) { log(`discovery: heading "${heading}" not found, ${repo.full_name} skipped`); continue; }
-  lines.splice(at + 1, 0, entry(repo, desc));
-  summary.added.push(`${repo.full_name} -> ${heading.replace(/^#+ /, "")}`);
+  lines.splice(at + 1, 0, entry(repo, desc, tags));
+  summary.added.push(`${repo.full_name} -> ${heading.replace(/^#+ /, "")}${tags.length ? ` [${tags.join(", ")}]` : ""}`);
 }
+
+const links = await checkExternal(externalLinks(md0)).catch((e) => { log(`links: ${e}`); return { dead: [], moved: [] }; });
+summary.dead_links = links.dead;
+summary.moved_links = links.moved;
+summary.gitlab_candidates = gitlabCandidates(await gitlabSearch(), md0.toLowerCase(), excluded);
 
 let md = lines.join("\n");
 const amb = await ambassadorBlogs().catch((e) => { log(`ambassadors: ${e}`); return null; });
@@ -420,6 +550,6 @@ if (md !== md0 && !args["dry-run"]) await Bun.write(README, md);
 console.log(JSON.stringify(summary, null, 2));
 }
 
-export { EXTRA_AMBASSADORS, safeName, isPublicHost, isOffensive, cleanDescription, route, insertionLine, listedRepos };
+export { EXTRA_AMBASSADORS, safeName, isPublicHost, isOffensive, cleanDescription, route, insertionLine, listedRepos, wazuhVersions, entry, gitlabCandidates, externalLinks, classifyLink };
 
 if (import.meta.main) await main();

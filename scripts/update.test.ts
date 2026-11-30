@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { safeName, isPublicHost, isOffensive, cleanDescription, insertionLine, listedRepos, route } from "./update";
+import { safeName, isPublicHost, isOffensive, cleanDescription, insertionLine, listedRepos, route, wazuhVersions, entry, gitlabCandidates, externalLinks, classifyLink } from "./update";
 
 const repo = (full_name: string, description: string, topics: string[] = []) =>
   ({ full_name, description, topics, html_url: `https://github.com/${full_name}`, stargazers_count: 10, pushed_at: "", archived: false, fork: false, owner: { login: full_name.split("/")[0] } });
@@ -141,5 +141,67 @@ describe("fixed ambassador entries", () => {
   test("lines are valid list entries", async () => {
     const { EXTRA_AMBASSADORS } = await import("./update");
     for (const a of EXTRA_AMBASSADORS) expect(a.line).toMatch(/^- \[[^\]]+\]\(https:\/\/[^)]+\) - [A-Z].*\.$/);
+  });
+});
+
+describe("wazuhVersions", () => {
+  test("reads versions next to wazuh or a component name", () => {
+    expect(wazuhVersions("Tested with Wazuh 4.14.1")).toEqual(["4.x"]);
+    expect(wazuhVersions("image: wazuh/wazuh-manager:4.9.2")).toEqual(["4.x"]);
+    expect(wazuhVersions("Requires Wazuh v4.x or later")).toEqual(["4.x"]);
+    expect(wazuhVersions("Wazuh version 5.0 support")).toEqual(["5.x pre-release"]);
+  });
+  test("ignores versions of other software", () => {
+    expect(wazuhVersions("Wazuh API client for Python 3.10")).toEqual([]);
+    expect(wazuhVersions("Ansible 2.15 role, no Wazuh version named")).toEqual([]);
+  });
+  test("3.x next to 4.x is history, both 4 and 5 are kept", () => {
+    expect(wazuhVersions("Migrated from Wazuh 3.13 to Wazuh 4.7")).toEqual(["4.x"]);
+    expect(wazuhVersions("Wazuh 3.13 only")).toEqual(["3.x"]);
+    expect(wazuhVersions("Works on Wazuh 4.14 and Wazuh 5.0")).toEqual(["4.x", "5.x pre-release"]);
+  });
+});
+
+describe("entry", () => {
+  test("version tags follow the description", () => {
+    expect(entry(repo("a/b", "x"), "Rules for X.", ["4.x"])).toBe("- 🟡 [a/b](https://github.com/a/b) - Rules for X. `4.x`");
+    expect(entry(repo("a/b", "x"), "Rules for X.")).toBe("- 🟡 [a/b](https://github.com/a/b) - Rules for X.");
+  });
+});
+
+describe("gitlabCandidates", () => {
+  const now = Date.parse("2026-11-30");
+  const p = (path: string, star_count: number, description: string | null, extra = {}) =>
+    ({ path_with_namespace: path, web_url: `https://gitlab.com/${path}`, description, star_count, last_activity_at: "2026-10-01T00:00:00Z", ...extra });
+  test("keeps starred, recent, Wazuh-related projects, sorted", () => {
+    const out = gitlabCandidates([
+      p("z/wazuh-tools", 3, "Tools"), p("a/wazuh-rules", 5, "Rules"), p("b/other", 9, "Not related"),
+      p("c/wazuh-docker", 4, "Mirror of https://github.com/x/y"), p("d/wazuh-old", 7, "Old", { last_activity_at: "2020-01-01T00:00:00Z" }),
+      p("e/wazuh-fork", 6, "Fork", { forked_from_project: {} }), p("f/wazuh-low", 1, "Low"),
+    ], "", new Set(), now);
+    expect(out).toEqual(["https://gitlab.com/a/wazuh-rules (5 stars)", "https://gitlab.com/z/wazuh-tools (3 stars)"]);
+  });
+  test("skips listed and excluded projects", () => {
+    expect(gitlabCandidates([p("a/wazuh-x", 5, "X"), p("b/wazuh-y", 5, "Y")], "see https://gitlab.com/a/wazuh-x", new Set(["b/wazuh-y"]), now)).toEqual([]);
+  });
+});
+
+describe("link health", () => {
+  test("external links skip GitHub, the awesome.re badge and the ambassador block, deduplicated and sorted", () => {
+    const md = "[a](https://z.example/) [b](https://github.com/o/r) [f](https://awesome.re) [c](https://a.example/x)\n<!-- ambassadors:begin -->\n[d](https://medium.com/@x)\n<!-- ambassadors:end -->\n[e](https://z.example/)";
+    expect(externalLinks(md)).toEqual(["https://a.example/x", "https://z.example/"]);
+  });
+  test("404 and 410 are dead, other host after redirect is moved, anti-bot codes are ignored", () => {
+    expect(classifyLink("https://a.example/x", 404, "")).toBe("dead");
+    expect(classifyLink("https://a.example/x", 410, "")).toBe("dead");
+    expect(classifyLink("https://a.example/x", 403, "")).toBeNull();
+    expect(classifyLink("https://a.example/x", 200, "https://b.example/y")).toBe("moved");
+    expect(classifyLink("https://a.example/x", 200, "https://www.a.example/y")).toBeNull();
+  });
+});
+
+describe("route, new sections", () => {
+  test("hardening repositories go to Hardening", () => {
+    expect(route(repo("a/wazuh-cis-hardening", "CIS benchmark hardening checks for Wazuh SCA"))).toBe("## Hardening");
   });
 });
