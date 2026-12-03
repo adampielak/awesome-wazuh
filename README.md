@@ -68,9 +68,9 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 <!-- versions:begin -->
 
-Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: pre-release only, latest 5.0.0-rc2 (2026-10-30); 4.x: latest stable release 4.14.11 (2026-11-25). Links to `/current/` documentation cover 4.14 and carry its tag.
+Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: pre-release only, latest 5.0.0-rc2 (2026-10-30); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc1. Links to `/current/` documentation cover 4.14 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (147), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (148), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -78,11 +78,12 @@ The whole list split by version, with the evidence for each entry: [Wazuh 5.x](v
 
 <!-- release-4.x:begin -->
 
-Latest stable 4.x release: 4.14.11 (2026-11-25).
+Latest stable 4.x release: 4.14.11 (2026-11-25). Next version in pre-release: 4.14.12-rc1 (2026-12-02).
 
 - 🟢 [Wazuh 4.14.11](https://github.com/wazuh/wazuh/releases/tag/v4.14.11) - Latest stable 4.x release, published 2026-11-25. `4.x`
 - 🟢 [4.14.11 Release Notes](https://documentation.wazuh.com/4.14/release-notes/release-4-14-11.html) - Fixes and changes in 4.14.11. `4.x`
 - 🟢 [Wazuh 4.14 Documentation](https://documentation.wazuh.com/4.14/index.html) - Documentation pinned to 4.14, independent of what `/current/` points to. `4.x`
+- 🟢 [Wazuh 4.14.12-rc1](https://github.com/wazuh/wazuh/releases/tag/v4.14.12-rc1) - Latest 4.x pre-release, published 2026-12-02. Not for production. `4.x`
 
 <!-- release-4.x:end -->
 
