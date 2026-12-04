@@ -482,9 +482,9 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Daniel Stanislowsky](https://clockworkcomputerip.blogspot.com/) - Blog at clockworkcomputerip.blogspot.com, 15 articles featured in the Wazuh Ambassadors newsroom.
 - [Denis Rendler](https://root-security.eu/) - Blog at root-security.eu, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Dileep Kumar Chokkapu](https://medium.com/@dileepkumarchokkapu) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
-- [Dominik Sigl](https://isecng.de/) - Blog at isecng.de, 3 articles featured in the Wazuh Ambassadors newsroom.
+- [Dominik Sigl](https://isecng.de/) - Blog at isecng.de, 4 articles featured in the Wazuh Ambassadors newsroom.
 - [Dzidula Gati](https://medium.com/@dzidulajubilee) - Medium profile, 4 articles featured in the Wazuh Ambassadors newsroom.
-- [Edison Bujupi](https://medium.com/@ebujupi17) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
+- [Edison Bujupi](https://medium.com/@ebujupi17) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Efam Harris](https://medium.com/@efamharris) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Ekangwo Hernadez Ebolo](https://medium.com/@hsmiley) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Emmanuel Bama](https://emmanuelbama.net/) - Blog at emmanuelbama.net, 2 articles featured in the Wazuh Ambassadors newsroom.
