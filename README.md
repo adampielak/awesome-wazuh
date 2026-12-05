@@ -68,9 +68,9 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 <!-- versions:begin -->
 
-Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: pre-release only, latest 5.0.0-rc2 (2026-10-30); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc1. Links to `/current/` documentation cover 4.14 and carry its tag.
+Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: pre-release only, latest 5.0.0-rc3 (2026-12-04); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc1. Links to `/current/` documentation cover 4.14 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (148), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (149), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -95,13 +95,13 @@ Wazuh 5.0 moves agent to manager traffic to HTTPS, replaces `analysisd` with the
 
 <!-- release-5.x:begin -->
 
-No stable 5.x release yet. Latest pre-release: 5.0.0-rc2 (2026-10-30). Not for production.
+No stable 5.x release yet. Latest pre-release: 5.0.0-rc3 (2026-12-04). Not for production.
 
-- 🟢 [Wazuh 5.0.0-rc2](https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc2) - Latest 5.x pre-release, published 2026-10-30. Not for production. `5.x pre-release`
+- 🟢 [Wazuh 5.0.0-rc3](https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc3) - Latest 5.x pre-release, published 2026-12-04. Not for production. `5.x pre-release`
 
 <!-- release-5.x:end -->
 
-- 🟢 [wazuh-migrate-identity.py](https://github.com/wazuh/wazuh/blob/v5.0.0-rc2/tools/migration/wazuh-migrate-identity.py) - Official script that carries agents, groups, group configuration, the enrollment password and API users from a 4.x manager into a fresh 5.0 installation. `5.x pre-release`
+- 🟢 [wazuh-migrate-identity.py](https://github.com/wazuh/wazuh/blob/v5.0.0-rc3/tools/migration/wazuh-migrate-identity.py) - Official script that carries agents, groups, group configuration, the enrollment password and API users from a 4.x manager into a fresh 5.0 installation. `5.x pre-release`
 - 🟢 [wazuh-indexer-security-analytics](https://github.com/wazuh/wazuh-indexer-security-analytics) - Fork of the OpenSearch Security Analytics plugin for the Wazuh indexer (detection rules, findings, alerts), developed on 5.0 branches. `5.x pre-release`
 
 ## Getting Started
@@ -277,6 +277,7 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 - 🟡 [initiativa/wazuh](https://github.com/initiativa/wazuh) - GLPI plugin to integrate Wazuh.
 - 🟢 [Network IDS Integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html) - Proof of concept that collects Suricata alerts through the Wazuh agent. `4.x`
 - 🟡 [Haralishev77/wazuh_findings_exporter](https://github.com/Haralishev77/wazuh_findings_exporter) - Python package that exports the vulnerability findings of an agent group, with agent IP and hostname, from the Wazuh indexer. `4.x`
+- 🟡 [YoussefCherkaoui/wazuh-dora-dashboard](https://github.com/YoussefCherkaoui/wazuh-dora-dashboard) - DORA technical evidence dashboard for Wazuh. `4.x`
 
 ## Architecture & Performance
 

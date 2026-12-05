@@ -814,7 +814,7 @@
     ],
     "evidence": "Tag v4.14.11 and v5.0.0-rc2"
   },
-  "https://github.com/wazuh/wazuh/blob/v5.0.0-rc2/tools/migration/wazuh-migrate-identity.py": {
+  "https://github.com/wazuh/wazuh/blob/v5.0.0-rc3/tools/migration/wazuh-migrate-identity.py": {
     "versions": [
       "5.x"
     ],
@@ -851,6 +851,12 @@
       "4.x"
     ],
     "evidence": "README names Wazuh 4.12.0, Wazuh 4.14.9"
+  },
+  "https://github.com/YoussefCherkaoui/wazuh-dora-dashboard": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-12-05)"
   },
   "https://github.com/zbalkan/rulevis": {
     "versions": [
