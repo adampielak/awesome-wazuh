@@ -942,6 +942,12 @@
     ],
     "evidence": "Article text names Wazuh 4.x (added 2026-11-30)"
   },
+  "https://wazuh.com/blog/detecting-byovd-attacks-on-windows-endpoints-with-wazuh/": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "Article text names Wazuh 4.x (added 2026-12-06)"
+  },
   "https://wazuh.com/blog/detecting-common-linux-impact-techniques-with-wazuh/": {
     "versions": [
       "4.x"

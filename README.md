@@ -70,7 +70,7 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: pre-release only, latest 5.0.0-rc3 (2026-12-04); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc1. Links to `/current/` documentation cover 4.14 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (149), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (150), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -423,6 +423,7 @@ Community-contributed guides for specific use cases and advanced configurations.
 - 🟢 [Detecting common Linux impact techniques with Wazuh](https://wazuh.com/blog/detecting-common-linux-impact-techniques-with-wazuh/) - Auditd and custom rules that detect data destruction, service stop, inhibited recovery, shutdown, disk wipe and account access removal on Linux. `4.x`
 - 🟢 [Detecting APT repository tampering on Ubuntu with Wazuh](https://wazuh.com/blog/detecting-apt-repository-tampering-on-ubuntu-with-wazuh/) - SCA checks and file integrity monitoring that catch unexpected repositories, signing key changes, weakened verification and failed APT updates. `4.x`
 - 🟢 [Detecting threats in an air-gapped environment with Wazuh](https://wazuh.com/blog/detecting-threats-in-an-air-gapped-environment-with-wazuh/) - Offline deployment that detects vulnerable software, unauthorized USB storage, malware in transferred files and network interface changes. `4.x`
+- 🟢 [Detecting BYOVD attacks on Windows endpoints with Wazuh](https://wazuh.com/blog/detecting-byovd-attacks-on-windows-endpoints-with-wazuh/) - Shows how to detect BYOVD activity on Windows endpoints with Wazuh. `4.x`
 
 ### Labs
 
