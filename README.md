@@ -503,7 +503,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Furkan Çağlar Çelik](https://caglar-celik.com/) - Blog at caglar-celik.com, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Hafiz Javid](https://trustscan.dev/) - Blog at trustscan.dev, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Hafiz Javid](https://wazuh.blogspot.com/) - Blog at wazuh.blogspot.com, 1 article featured in the Wazuh Ambassadors newsroom.
-- [Hamza Jameel](https://medium.com/@dev.hamzaj) - Medium profile, 4 articles featured in the Wazuh Ambassadors newsroom.
+- [Hamza Jameel](https://medium.com/@dev.hamzaj) - Medium profile, 5 articles featured in the Wazuh Ambassadors newsroom.
 - [Hazem Mohammed](https://medium.com/@hmohamed200) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Ikem Michael](https://medium.com/@ikem.michael1000) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Imtiaz Rahman](https://imtiazrahman.com/) - Blog at imtiazrahman.com, 1 article featured in the Wazuh Ambassadors newsroom.
@@ -552,7 +552,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Raphooko Phooko](https://medium.com/@raphooko_3) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Rizky Sandy](https://medium.com/@r-sandy) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Rodrigo Pereira](https://medium.com/@rodrigosec) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
-- [Rupesh Sharma](https://medium.com/@rupesharma203) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
+- [Rupesh Kumar Sharma](https://medium.com/@rupesharma203) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Ryad Serkouh](https://medium.com/@serkouhryad) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Saif Ullah](https://medium.com/@saifsocx) - Medium profile, 7 articles featured in the Wazuh Ambassadors newsroom.
 - [Sipho Kao](https://medium.com/@kaosipho1) - Medium profile, 5 articles featured in the Wazuh Ambassadors newsroom.
