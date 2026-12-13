@@ -70,7 +70,7 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: pre-release only, latest 5.0.0-rc3 (2026-12-11); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc1. Links to `/current/` documentation cover 4.14 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (150), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (151), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -202,6 +202,7 @@ Decoders and rulesets for specific devices, appliances, and platforms.
 - 🟡 [tread-lightly/KSC_decoders_and_rules_for_Wazuh](https://github.com/tread-lightly/KSC_decoders_and_rules_for_Wazuh) - Decoders and rules for Kaspersky Security Center syslog events.
 - 🟡 [k1shlabs/PHP2Shell-Detection-with-Wazuh](https://github.com/k1shlabs/PHP2Shell-Detection-with-Wazuh) - Wazuh detection content for PHP2Shell (CVE-2026-109618 and CVE-2026-109619): 6 rules, 3 decoders, Apache LogFormat and an SCA policy. `4.x`
 - 🟡 [captainobvious-sec/wazuh-field-notes](https://github.com/captainobvious-sec/wazuh-field-notes) - Rules, decoders and dashboards for Windows/AD, RHEL-family Linux, Proxmox VE and PBS, and UniFi, tested on Wazuh 4.14. `4.x`
+- 🟡 [Halino/Wazuh-Unifi](https://github.com/Halino/Wazuh-Unifi) - Wazuh decoders and rules for UniFi CEF (SIEM export) and device syslog. `4.x`
 
 ### Detection Modules
 

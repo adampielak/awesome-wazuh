@@ -451,6 +451,12 @@
     ],
     "evidence": "README names Wazuh 4.12"
   },
+  "https://github.com/Halino/Wazuh-Unifi": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-12-13)"
+  },
   "https://github.com/Haralishev77/wazuh_findings_exporter": {
     "versions": [
       "4.x"
