@@ -57,20 +57,20 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 ## Official Documentation
 
-- 🟢 [Wazuh Documentation](https://documentation.wazuh.com/) - Installation, configuration, and usage guides. `4.x`
-- 🟢 [Architecture Overview](https://documentation.wazuh.com/current/getting-started/architecture.html) - System design and components. `4.x`
-- 🟢 [API Reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) - REST API endpoints. `4.x`
+- 🟢 [Wazuh Documentation](https://documentation.wazuh.com/) - Installation, configuration, and usage guides. `5.x`
+- 🟢 [Architecture Overview](https://documentation.wazuh.com/current/getting-started/architecture.html) - System design and components. `5.x`
+- 🟢 [API Reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) - REST API endpoints. `5.x`
 - 🟢 [Wazuh Blog](https://wazuh.com/blog/) - Weekly technical articles from the Wazuh team.
-- 🟢 [Release Notes](https://documentation.wazuh.com/current/release-notes/index.html) - Version history and changelog. `4.x`
-- 🟢 [wazuh-documentation](https://github.com/wazuh/wazuh-documentation) - Sphinx source of the official documentation, with a branch for each Wazuh release. `4.x` `5.x pre-release`
+- 🟢 [Release Notes](https://documentation.wazuh.com/current/release-notes/index.html) - Version history and changelog. `5.x`
+- 🟢 [wazuh-documentation](https://github.com/wazuh/wazuh-documentation) - Sphinx source of the official documentation, with a branch for each Wazuh release. `4.x` `5.x`
 
 ## Wazuh Versions
 
 <!-- versions:begin -->
 
-Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: pre-release only, latest 5.0.0-rc3 (2026-12-11); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc1. Links to `/current/` documentation cover 4.14 and carry its tag.
+Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: latest stable release 5.0.0 (2026-12-15); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc2. Links to `/current/` documentation cover 5.0 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (10), [Wazuh 4.x](versions/wazuh-4.x.md) (152), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (73), [Wazuh 4.x](versions/wazuh-4.x.md) (91), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -78,12 +78,12 @@ The whole list split by version, with the evidence for each entry: [Wazuh 5.x](v
 
 <!-- release-4.x:begin -->
 
-Latest stable 4.x release: 4.14.11 (2026-11-25). Next version in pre-release: 4.14.12-rc1 (2026-12-02).
+Latest stable 4.x release: 4.14.11 (2026-11-25). Next version in pre-release: 4.14.12-rc2 (2026-12-15).
 
 - 🟢 [Wazuh 4.14.11](https://github.com/wazuh/wazuh/releases/tag/v4.14.11) - Latest stable 4.x release, published 2026-11-25. `4.x`
 - 🟢 [4.14.11 Release Notes](https://documentation.wazuh.com/4.14/release-notes/release-4-14-11.html) - Fixes and changes in 4.14.11. `4.x`
 - 🟢 [Wazuh 4.14 Documentation](https://documentation.wazuh.com/4.14/index.html) - Documentation pinned to 4.14, independent of what `/current/` points to. `4.x`
-- 🟢 [Wazuh 4.14.12-rc1](https://github.com/wazuh/wazuh/releases/tag/v4.14.12-rc1) - Latest 4.x pre-release, published 2026-12-02. Not for production. `4.x`
+- 🟢 [Wazuh 4.14.12-rc2](https://github.com/wazuh/wazuh/releases/tag/v4.14.12-rc2) - Latest 4.x pre-release, published 2026-12-15. Not for production. `4.x`
 
 <!-- release-4.x:end -->
 
@@ -95,19 +95,21 @@ Wazuh 5.0 moves agent to manager traffic to HTTPS, replaces `analysisd` with the
 
 <!-- release-5.x:begin -->
 
-No stable 5.x release yet. Latest pre-release: 5.0.0-rc3 (2026-12-11). Not for production.
+Latest stable 5.x release: 5.0.0 (2026-12-15).
 
-- 🟢 [Wazuh 5.0.0-rc3](https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc3) - Latest 5.x pre-release, published 2026-12-11. Not for production. `5.x pre-release`
+- 🟢 [Wazuh 5.0.0](https://github.com/wazuh/wazuh/releases/tag/v5.0.0) - Latest stable 5.x release, published 2026-12-15. `5.x`
+- 🟢 [5.0.0 Release Notes](https://documentation.wazuh.com/5.0/release-notes/release-5-0-0.html) - Fixes and changes in 5.0.0. `5.x`
+- 🟢 [Wazuh 5.0 Documentation](https://documentation.wazuh.com/5.0/index.html) - Documentation pinned to 5.0, independent of what `/current/` points to. `5.x`
 
 <!-- release-5.x:end -->
 
-- 🟢 [wazuh-migrate-identity.py](https://github.com/wazuh/wazuh/blob/v5.0.0-rc3/tools/migration/wazuh-migrate-identity.py) - Official script that carries agents, groups, group configuration, the enrollment password and API users from a 4.x manager into a fresh 5.0 installation. `5.x pre-release`
-- 🟢 [wazuh-indexer-security-analytics](https://github.com/wazuh/wazuh-indexer-security-analytics) - Fork of the OpenSearch Security Analytics plugin for the Wazuh indexer (detection rules, findings, alerts), developed on 5.0 branches. `5.x pre-release`
+- 🟢 [wazuh-migrate-identity.py](https://github.com/wazuh/wazuh/blob/v5.0.0-rc3/tools/migration/wazuh-migrate-identity.py) - Official script that carries agents, groups, group configuration, the enrollment password and API users from a 4.x manager into a fresh 5.0 installation. `5.x`
+- 🟢 [wazuh-indexer-security-analytics](https://github.com/wazuh/wazuh-indexer-security-analytics) - Fork of the OpenSearch Security Analytics plugin for the Wazuh indexer (detection rules, findings, alerts), developed on 5.0 branches. `5.x`
 
 ## Getting Started
 
-- 🟢 [Installation Guide](https://documentation.wazuh.com/current/installation-guide/) - Step-by-step deployment instructions. `4.x`
-- 🟢 [Quickstart](https://documentation.wazuh.com/current/quickstart.html) - All-in-one installation for a first test environment. `4.x`
+- 🟢 [Installation Guide](https://documentation.wazuh.com/current/installation-guide/) - Step-by-step deployment instructions. `5.x`
+- 🟢 [Quickstart](https://documentation.wazuh.com/current/quickstart.html) - All-in-one installation for a first test environment. `5.x`
 - 🟢 [Wazuh Cloud](https://cloud.wazuh.com/) - Managed SaaS option with a free trial.
 
 ## Setup Guides
@@ -120,14 +122,14 @@ Step-by-step setup walkthroughs for Wazuh installation, configuration, and opera
 
 ### Docker
 
-- 🟢 [Official Docker Guide](https://documentation.wazuh.com/current/deployment-options/docker/index.html) - Container deployment documentation. `4.x`
-- 🟢 [wazuh-docker](https://github.com/wazuh/wazuh-docker) - Docker Compose files and images for single-node and multi-node stacks. `4.x` `5.x pre-release`
+- 🟢 [Official Docker Guide](https://documentation.wazuh.com/current/deployment-options/docker/index.html) - Container deployment documentation. `5.x`
+- 🟢 [wazuh-docker](https://github.com/wazuh/wazuh-docker) - Docker Compose files and images for single-node and multi-node stacks. `4.x` `5.x`
 - 🟡 [TridentStack/wazuh-docker-secure](https://github.com/TridentStack/wazuh-docker-secure) - Secure Wazuh deployment automation for Docker with enhanced password management, certificate generation, and security hardening.
 
 ### Kubernetes
 
-- 🟢 [Official Kubernetes Guide](https://documentation.wazuh.com/current/deployment-options/deploying-with-kubernetes/index.html) - Kubernetes cluster deployment. `4.x`
-- 🟢 [wazuh-kubernetes](https://github.com/wazuh/wazuh-kubernetes) - Kubernetes manifests for a Wazuh cluster. `4.x` `5.x pre-release`
+- 🟢 [Official Kubernetes Guide](https://documentation.wazuh.com/current/deployment-options/deploying-with-kubernetes/index.html) - Kubernetes cluster deployment. `5.x`
+- 🟢 [wazuh-kubernetes](https://github.com/wazuh/wazuh-kubernetes) - Kubernetes manifests for a Wazuh cluster. `4.x` `5.x`
 - 🟡 [morgoved/wazuh-helm](https://github.com/morgoved/wazuh-helm) - Helm chart for Wazuh. `4.x`
 - 🟡 [MaximeWewer/wazuh-operator](https://github.com/MaximeWewer/wazuh-operator) - Kubernetes operator for Wazuh. `4.x`
 - 🟡 [pyToshka/docker-wazuh-agent](https://github.com/pyToshka/docker-wazuh-agent) - Wazuh agent container image with manifests for monitoring Kubernetes clusters (EKS, AKS, GKE). `4.x`
@@ -141,8 +143,8 @@ Step-by-step setup walkthroughs for Wazuh installation, configuration, and opera
 
 ### Configuration Management
 
-- 🟢 [Official Ansible Guide](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html) - Multi-host deployment automation. `4.x`
-- 🟢 [wazuh-ansible](https://github.com/wazuh/wazuh-ansible) - Ansible roles and playbooks. The main branch deploys Wazuh 5.0 and later; use the `v4.14.x` tags for 4.x. `4.x` `5.x pre-release`
+- 🟢 [Official Ansible Guide](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html) - Multi-host deployment automation. `5.x`
+- 🟢 [wazuh-ansible](https://github.com/wazuh/wazuh-ansible) - Ansible roles and playbooks. The main branch deploys Wazuh 5.0 and later; use the `v4.14.x` tags for 4.x. `4.x` `5.x`
 - 🟡 [aleemladha/ludus_wazuh_agent](https://github.com/aleemladha/ludus_wazuh_agent) - Ansible role that deploys Wazuh agents to Windows, Debian and Ubuntu hosts on Ludus ranges. `4.x`
 - 🟢 [wazuh-puppet](https://github.com/wazuh/wazuh-puppet) - Puppet module that installs and configures the Wazuh manager and agent. `4.x`
 - 🟡 [cisagov/ansible-role-wazuh-agent](https://github.com/cisagov/ansible-role-wazuh-agent) - Ansible role from CISA that installs the Wazuh agent.
@@ -150,19 +152,19 @@ Step-by-step setup walkthroughs for Wazuh installation, configuration, and opera
 
 ### Virtual Machines
 
-- 🟢 [Virtual Machines (OVA/AMI)](https://github.com/wazuh/wazuh-virtual-machines) - Pre-built images for a quick proof of concept. `4.x` `5.x pre-release`
+- 🟢 [Virtual Machines (OVA/AMI)](https://github.com/wazuh/wazuh-virtual-machines) - Pre-built images for a quick proof of concept. `4.x` `5.x`
 
 ## Rules & Detection
 
-- 🟢 [Rules Documentation](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) - Rule syntax and optimization. `4.x`
-- 🟢 [Custom Rules Guide](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html) - Writing and testing custom rules. `4.x`
+- 🟢 [Rules Documentation](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) - Rule syntax and optimization. `5.x`
+- 🟢 [Custom Rules Guide](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html) - Writing and testing custom rules. `5.x`
 - 🟢 [Official Ruleset](https://github.com/wazuh/wazuh/tree/v4.14.11/ruleset) - Default rules, decoders, CDB lists and SCA policies shipped with Wazuh 4.14. `4.x`
 
 ### Rule Testing
 
-- 🟢 [Testing Decoders and Rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) - Check custom decoders and rules against sample logs before deployment. `4.x`
-- 🟢 [wazuh-logtest](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html) - Reference of the tool that runs a log line through decoding and rule matching. `4.x`
-- 🟢 [wazuh-regex](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-regex.html) - Test OS_Regex patterns used in decoders and rules. `4.x`
+- 🟢 [Testing Decoders and Rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) - Check custom decoders and rules against sample logs before deployment. `5.x`
+- 🟢 [wazuh-logtest](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html) - Reference of the tool that runs a log line through decoding and rule matching. `5.x`
+- 🟢 [wazuh-regex](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-regex.html) - Test OS_Regex patterns used in decoders and rules. `5.x`
 - 🟡 [zbalkan/wazuhdevenv](https://github.com/zbalkan/wazuhdevenv) - Python CLI that sets up a local Wazuh manager on Linux or WSL to develop custom rules and decoders and run regression tests before production. `4.x`
 
 ### Community Rules
@@ -206,20 +208,20 @@ Decoders and rulesets for specific devices, appliances, and platforms.
 
 ### Detection Modules
 
-- 🟢 [File Integrity Monitoring (FIM)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html) - Detect unauthorized file changes. `4.x`
-- 🟢 [Windows Registry Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/windows-registry-monitoring.html) - FIM configuration for Windows Registry keys and values. `4.x`
-- 🟢 [Vulnerability Detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) - CVE scanning and assessment. `4.x`
-- 🟢 [Vulnerability Detection, How It Works](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/how-it-works.html) - How package inventory is matched against the Wazuh CTI vulnerability feed. `4.x`
-- 🟢 [Configuration Assessment (SCA)](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html) - Compliance validation and hardening. `4.x`
-- 🟢 [Malware Detection](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html) - ClamAV and YARA integration. `4.x`
-- 🟢 [Detecting Malware Using YARA](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html) - Proof of concept that scans changed files with YARA through FIM and active response. `4.x`
-- 🟢 [System Calls Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/system-calls-monitoring/how-it-works.html) - Linux system call auditing with the Audit system. `4.x`
-- 🟢 [System Inventory](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) - Hardware, OS, packages, ports and processes collected from agents. `4.x`
-- 🟢 [Osquery](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/osquery.html) - Run osquery from the Wazuh agent and collect its results. `4.x`
-- 🟢 [Command Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/index.html) - Run commands on agents and alert on their output. `4.x`
-- 🟢 [Monitoring Docker Events](https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-docker.html) - Proof of concept for container lifecycle and action monitoring. `4.x`
-- 🟢 [Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html) - Automated threat response. `4.x`
-- 🟢 [Custom Active Response Scripts](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/custom-active-response-scripts.html) - Write your own active response scripts. `4.x`
+- 🟢 [File Integrity Monitoring (FIM)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html) - Detect unauthorized file changes. `5.x`
+- 🟢 [Windows Registry Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/windows-registry-monitoring.html) - FIM configuration for Windows Registry keys and values. `5.x`
+- 🟢 [Vulnerability Detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) - CVE scanning and assessment. `5.x`
+- 🟢 [Vulnerability Detection, How It Works](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/how-it-works.html) - How package inventory is matched against the Wazuh CTI vulnerability feed. `5.x`
+- 🟢 [Configuration Assessment (SCA)](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html) - Compliance validation and hardening. `5.x`
+- 🟢 [Malware Detection](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html) - ClamAV and YARA integration. `5.x`
+- 🟢 [Detecting Malware Using YARA](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html) - Proof of concept that scans changed files with YARA through FIM and active response. `5.x`
+- 🟢 [System Calls Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/system-calls-monitoring/how-it-works.html) - Linux system call auditing with the Audit system. `5.x`
+- 🟢 [System Inventory](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) - Hardware, OS, packages, ports and processes collected from agents. `5.x`
+- 🟢 [Osquery](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/osquery.html) - Run osquery from the Wazuh agent and collect its results. `5.x`
+- 🟢 [Command Monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/index.html) - Run commands on agents and alert on their output. `5.x`
+- 🟢 [Monitoring Docker Events](https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-docker.html) - Proof of concept for container lifecycle and action monitoring. `5.x`
+- 🟢 [Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html) - Automated threat response. `5.x`
+- 🟢 [Custom Active Response Scripts](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/custom-active-response-scripts.html) - Write your own active response scripts. `5.x`
 
 ## Integrations
 
@@ -227,8 +229,8 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 
 ### Alerting
 
-- 🟢 [Integration with External APIs](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) - Built-in Slack, PagerDuty, Shuffle and custom integrations through the integrator daemon. `4.x`
-- 🟢 [Email Alerts](https://documentation.wazuh.com/current/user-manual/manager/alert-management.html) - SMTP alert delivery and email reports. `4.x`
+- 🟢 [Integration with External APIs](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) - Built-in Slack, PagerDuty, Shuffle and custom integrations through the integrator daemon. `5.x`
+- 🟢 [Email Alerts](https://documentation.wazuh.com/current/user-manual/manager/alert-management.html) - SMTP alert delivery and email reports. `5.x`
 - 🟡 [shivasairaj/sentinelops-real-time-siem-soc](https://github.com/shivasairaj/sentinelops-real-time-siem-soc) - Real-time SIEM & SOC monitoring platform built using Wazuh, Python Flask, Kali Linux, and Telegram alerting for threat detection and incident monitoring. `4.x`
 - 🟡 [0xdolan/wazuh-telegram-integration](https://github.com/0xdolan/wazuh-telegram-integration) - Sends Wazuh alerts to Telegram. `4.x`
 - 🟡 [0xdolan/wazuh-slack-integration](https://github.com/0xdolan/wazuh-slack-integration) - Sends Wazuh alerts to Slack. `4.x`
@@ -240,9 +242,9 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 
 ### Threat Intelligence
 
-- 🟢 [VirusTotal](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html) - File hash enrichment for FIM events. `4.x`
-- 🟢 [CDB Lists](https://documentation.wazuh.com/current/user-manual/ruleset/cdb-list.html) - Custom threat intelligence lists. `4.x`
-- 🟢 [Blocking a Known Malicious Actor](https://documentation.wazuh.com/current/proof-of-concept-guide/block-malicious-actor-ip-reputation.html) - Proof of concept that blocks IP addresses from a reputation list with a CDB list and active response. `4.x`
+- 🟢 [VirusTotal](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html) - File hash enrichment for FIM events. `5.x`
+- 🟢 [CDB Lists](https://documentation.wazuh.com/current/user-manual/ruleset/cdb-list.html) - Custom threat intelligence lists. `5.x`
+- 🟢 [Blocking a Known Malicious Actor](https://documentation.wazuh.com/current/proof-of-concept-guide/block-malicious-actor-ip-reputation.html) - Proof of concept that blocks IP addresses from a reputation list with a CDB list and active response. `5.x`
 - 🟢 [Introducing Wazuh CTI](https://wazuh.com/blog/introducing-wazuh-cti/) - The Wazuh threat intelligence service behind vulnerability detection. `4.x`
 - 🟢 [Real-Time Threat Correlation with OpenCTI](https://wazuh.com/blog/real-time-threat-correlation-with-wazuh-and-opencti/) - Matching Wazuh events against OpenCTI indicators. `4.x`
 - 🟡 [misje/opencti-wazuh-connector](https://github.com/misje/opencti-wazuh-connector) - OpenCTI connector that searches Wazuh alerts for indicators and creates sightings.
@@ -251,11 +253,11 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 
 ### Cloud Platforms
 
-- 🟢 [Amazon Web Services](https://documentation.wazuh.com/current/cloud-security/amazon/index.html) - CloudTrail, GuardDuty, Security Hub, Macie and Security Lake. `4.x`
-- 🟢 [Microsoft Azure](https://documentation.wazuh.com/current/cloud-security/azure/index.html) - Log Analytics, Microsoft Graph and Intune. `4.x`
-- 🟢 [Google Cloud](https://documentation.wazuh.com/current/cloud-security/gcp/index.html) - Pub/Sub and Cloud Storage integration. `4.x`
-- 🟢 [Microsoft 365](https://documentation.wazuh.com/current/cloud-security/office365/monitoring-office365-activity.html) - Office 365 audit logs through the Management Activity API. `4.x`
-- 🟢 [GitHub](https://documentation.wazuh.com/current/cloud-security/github/monitoring-github-activity.html) - Audit logs of GitHub organizations. `4.x`
+- 🟢 [Amazon Web Services](https://documentation.wazuh.com/current/cloud-security/amazon/index.html) - CloudTrail, GuardDuty, Security Hub, Macie and Security Lake. `5.x`
+- 🟢 [Microsoft Azure](https://documentation.wazuh.com/current/cloud-security/azure/index.html) - Log Analytics, Microsoft Graph and Intune. `5.x`
+- 🟢 [Google Cloud](https://documentation.wazuh.com/current/cloud-security/gcp/index.html) - Pub/Sub and Cloud Storage integration. `5.x`
+- 🟢 [Microsoft 365](https://documentation.wazuh.com/current/cloud-security/office365/monitoring-office365-activity.html) - Office 365 audit logs through the Management Activity API. `5.x`
+- 🟢 [GitHub](https://documentation.wazuh.com/current/cloud-security/github/monitoring-github-activity.html) - Audit logs of GitHub organizations. `5.x`
 
 ### SOAR
 
@@ -276,7 +278,7 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 - 🟡 [wazuh-nmap](https://github.com/juaromu/wazuh-nmap) - Nmap network scan integration.
 - 🟡 [lex-org/wazuh-tenant-orchestrator](https://github.com/lex-org/wazuh-tenant-orchestrator) - Automated multi-tenant provisioning for Wazuh SIEM.
 - 🟡 [initiativa/wazuh](https://github.com/initiativa/wazuh) - GLPI plugin to integrate Wazuh.
-- 🟢 [Network IDS Integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html) - Proof of concept that collects Suricata alerts through the Wazuh agent. `4.x`
+- 🟢 [Network IDS Integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html) - Proof of concept that collects Suricata alerts through the Wazuh agent. `5.x`
 - 🟡 [Haralishev77/wazuh_findings_exporter](https://github.com/Haralishev77/wazuh_findings_exporter) - Python package that exports the vulnerability findings of an agent group, with agent IP and hostname, from the Wazuh indexer. `4.x`
 - 🟡 [YoussefCherkaoui/wazuh-dora-dashboard](https://github.com/YoussefCherkaoui/wazuh-dora-dashboard) - DORA technical evidence dashboard for Wazuh. `4.x`
 
@@ -284,18 +286,18 @@ Connect Wazuh with external platforms for alerting, ticketing, threat intelligen
 
 Scaling, clustering and tuning of the central components.
 
-- 🟢 [Wazuh Server Cluster](https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/index.html) - Master and worker nodes, synchronization and agent distribution. `4.x`
-- 🟢 [Load Balancers](https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/load-balancers.html) - Spreading agent connections across cluster nodes. `4.x`
-- 🟢 [cluster_control](https://documentation.wazuh.com/current/user-manual/reference/tools/cluster-control.html) - Command line tool to inspect cluster nodes, agents and synchronization. `4.x`
-- 🟢 [Wazuh Indexer Tuning](https://documentation.wazuh.com/current/user-manual/wazuh-indexer/wazuh-indexer-tuning.html) - Memory, shards and replicas for the indexer. `4.x`
-- 🟢 [Index Lifecycle Management](https://documentation.wazuh.com/current/user-manual/wazuh-indexer-cluster/index-lifecycle-management.html) - Retention and rollover policies for alert indices. `4.x`
+- 🟢 [Wazuh Server Cluster](https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/index.html) - Master and worker nodes, synchronization and agent distribution. `5.x`
+- 🟢 [Load Balancers](https://documentation.wazuh.com/current/user-manual/wazuh-server-cluster/load-balancers.html) - Spreading agent connections across cluster nodes. `5.x`
+- 🟢 [cluster_control](https://documentation.wazuh.com/current/user-manual/reference/tools/cluster-control.html) - Command line tool to inspect cluster nodes, agents and synchronization. `5.x`
+- 🟢 [Wazuh Indexer Tuning](https://documentation.wazuh.com/current/user-manual/wazuh-indexer/wazuh-indexer-tuning.html) - Memory, shards and replicas for the indexer. `5.x`
+- 🟢 [Index Lifecycle Management](https://documentation.wazuh.com/current/user-manual/wazuh-indexer-cluster/index-lifecycle-management.html) - Retention and rollover policies for alert indices. `5.x`
 
 ## Hardening
 
 Securing Wazuh itself and using it to harden endpoints.
 
-- 🟢 [Securing the Wazuh Server API](https://documentation.wazuh.com/current/user-manual/api/securing-api.html) - Credentials, certificates and access settings for the server API. `4.x`
-- 🟢 [Securing the Wazuh Indexer API](https://documentation.wazuh.com/current/user-manual/indexer-api/securing-indexer-api.html) - Users, passwords and access control for the indexer API. `4.x`
+- 🟢 [Securing the Wazuh Server API](https://documentation.wazuh.com/current/user-manual/api/securing-api.html) - Credentials, certificates and access settings for the server API. `5.x`
+- 🟢 [Securing the Wazuh Indexer API](https://documentation.wazuh.com/current/user-manual/indexer-api/securing-indexer-api.html) - Users, passwords and access control for the indexer API. `5.x`
 - 🟢 [Automating Linux Endpoint Hardening](https://wazuh.com/blog/automating-linux-endpoint-hardening-with-wazuh/) - CIS benchmark checks with SCA and scripted remediation on Linux. `4.x`
 - 🟢 [Automating Windows Endpoint Hardening](https://wazuh.com/blog/automating-windows-endpoint-hardening-with-wazuh/) - CIS benchmark checks with SCA and scripted remediation on Windows. `4.x`
 
@@ -303,22 +305,22 @@ Securing Wazuh itself and using it to harden endpoints.
 
 ### Backup & Restore
 
-- 🟢 [Creating a Backup of Central Components](https://documentation.wazuh.com/current/migration-guide/creating/wazuh-central-components.html) - Official guide: directories to back up (`/etc/wazuh-indexer/`, `/var/ossec/etc/`, certificates) using `rsync` and `tar`. `4.x`
-- 🟢 [Restoring Central Components](https://documentation.wazuh.com/current/migration-guide/restoring/wazuh-central-components.html) - Step-by-step restore for single node and multi-node cluster. `4.x`
+- 🟢 [Creating a Backup of Central Components](https://documentation.wazuh.com/current/migration-guide/creating/wazuh-central-components.html) - Official guide: directories to back up (`/etc/wazuh-indexer/`, `/var/ossec/etc/`, certificates) using `rsync` and `tar`. `5.x`
+- 🟢 [Restoring Central Components](https://documentation.wazuh.com/current/migration-guide/restoring/wazuh-central-components.html) - Step-by-step restore for single node and multi-node cluster. `5.x`
 - 🟢 [Index Backup Management](https://wazuh.com/blog/index-backup-management/) - Elasticsearch snapshots of Wazuh indices to a filesystem or S3 repository, for the Elastic Stack and Open Distro (2020, Wazuh 3.13). `3.x`
 - 🟡 [Snapshot and Restore, Practical Guide](https://sobanmalikk.medium.com/snapshot-and-restore-configuration-in-wazuh-addb9ac3180e) - `path.repo` configuration, snapshots via CLI and Dashboard UI, cron automation.
 
 ### Upgrade & Migration
 
-- 🟢 [Migrating Wazuh Indices](https://documentation.wazuh.com/current/user-manual/wazuh-indexer/migrating-wazuh-indices.html) - Moving alert indices to another indexer cluster. `4.x`
-- 🟢 [Upgrade Troubleshooting](https://documentation.wazuh.com/current/upgrade-guide/troubleshooting.html) - Known problems during upgrades and how to fix them. `4.x`
+- 🟢 [Migrating Wazuh Indices](https://documentation.wazuh.com/current/user-manual/wazuh-indexer/migrating-wazuh-indices.html) - Moving alert indices to another indexer cluster. `5.x`
+- 🟢 [Upgrade Troubleshooting](https://documentation.wazuh.com/current/upgrade-guide/troubleshooting.html) - Known problems during upgrades and how to fix them. `5.x`
 
 The Wazuh Versions section has the 4.x upgrade guide and the 4.x to 5.0 migration script.
 
 ### Troubleshooting
 
-- 🟢 [Wazuh Dashboard Troubleshooting](https://documentation.wazuh.com/current/user-manual/wazuh-dashboard/troubleshooting.html) - Common dashboard errors and their causes. `4.x`
-- 🟢 [verify-agent-conf](https://documentation.wazuh.com/current/user-manual/reference/tools/verify-agent-conf.html) - Validate centralized `agent.conf` files before agents pull them. `4.x`
+- 🟢 [Wazuh Dashboard Troubleshooting](https://documentation.wazuh.com/current/user-manual/wazuh-dashboard/troubleshooting.html) - Common dashboard errors and their causes. `5.x`
+- 🟢 [verify-agent-conf](https://documentation.wazuh.com/current/user-manual/reference/tools/verify-agent-conf.html) - Validate centralized `agent.conf` files before agents pull them. `5.x`
 
 ### Known Issues
 
@@ -358,7 +360,7 @@ Then reload: `systemctl daemon-reload`. If the indexer still needs extra time to
 - 🟡 [zbalkan/rulevis](https://github.com/zbalkan/rulevis) - Renders a Wazuh ruleset as an interactive force-directed graph. `4.x`
 - 🟡 [zbalkan/wazuhevtx](https://github.com/zbalkan/wazuhevtx) - A Python tool that parses EVTX files and converts them into JSON formatted logs mimicking Wazuh agent behavior in version 4.x. `4.x`
 - 🟡 [xrisbarney/Wazuh-alert-manager](https://github.com/xrisbarney/Wazuh-alert-manager) - Wazuh dashboard plugin that adds alert triage (status, assignee, comments), case management with evidence tracking and attack-path graphs, automation rules and reporting on top of Wazuh 4.12 to 4.14, keeping the native alert indices read-only. `4.x`
-- 🟢 [wazuh-dashboard-plugins](https://github.com/wazuh/wazuh-dashboard-plugins) - Source of the Wazuh plugins for the Wazuh dashboard. `4.x` `5.x pre-release`
+- 🟢 [wazuh-dashboard-plugins](https://github.com/wazuh/wazuh-dashboard-plugins) - Source of the Wazuh plugins for the Wazuh dashboard. `4.x` `5.x`
 - 🟡 [k1shlabs/WAZUH-Process-Tree-Viewer](https://github.com/k1shlabs/WAZUH-Process-Tree-Viewer) - Builds interactive process tree graphs from Windows process creation events (Event ID 4688 and Sysmon) collected by Wazuh. `4.x`
 - 🟡 [MaximeWewer/wazuh-prometheus-exporter](https://github.com/MaximeWewer/wazuh-prometheus-exporter) - Prometheus exporter for manager, cluster and agent metrics from the Wazuh API, with a Helm chart and Grafana dashboards.
 - 🟡 [armanfeyzi/grafana-wazuh-data-source](https://github.com/armanfeyzi/grafana-wazuh-data-source) - Grafana data source for alerts, vulnerabilities, FIM, SCA and agents through the manager API and the indexer, with bundled dashboards. `4.x`
@@ -373,22 +375,22 @@ Then reload: `systemctl daemon-reload`. If the indexer still needs extra time to
 - 🟡 [soctalk/soctalk](https://github.com/soctalk/soctalk) - AI-powered multi-tenant SOC automation agent using LangGraph with Wazuh, Cortex, TheHive & MISP integration. `4.x`
 - 🟡 [gensecaihq/Wazuh-Autopilot](https://github.com/gensecaihq/Wazuh-Autopilot) - Agentic SOC for Wazuh built on Strands Agents that triages, investigates and plans response through the Wazuh MCP server. `4.x`
 - 🟡 [octopus237/Agentic-AI](https://github.com/octopus237/Agentic-AI) - An Agentic AI with correlation capabilities for Wazuh SIEM XDR deployment.
-- 🟡 [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) - MCP server that connects LLMs to Wazuh for natural language threat hunting, alert analysis and compliance checks. `4.x` `5.x pre-release`
+- 🟡 [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) - MCP server that connects LLMs to Wazuh for natural language threat hunting, alert analysis and compliance checks. `4.x` `5.x`
 - 🟡 [lidless-labs/wazuh-mcp](https://github.com/lidless-labs/wazuh-mcp) - Read-only CLI and MCP server that brings Wazuh alerts, agents, vulnerabilities and rules into an AI client. `4.x`
 
 ## Compliance
 
 Map Wazuh capabilities to regulatory frameworks.
 
-- 🟢 [PCI-DSS](https://documentation.wazuh.com/current/compliance/pci-dss/index.html) - Payment Card Industry Data Security Standard. `4.x`
-- 🟢 [GDPR](https://documentation.wazuh.com/current/compliance/gdpr/index.html) - EU data protection regulation. `4.x`
+- 🟢 [PCI-DSS](https://documentation.wazuh.com/current/compliance/pci-dss/index.html) - Payment Card Industry Data Security Standard. `5.x`
+- 🟢 [GDPR](https://documentation.wazuh.com/current/compliance/gdpr/index.html) - EU data protection regulation. `5.x`
 - 🟢 [NIS-2](https://wazuh.com/blog/ensuring-nis2-compliance-with-wazuh/) - EU directive on the security of network and information systems. `4.x`
-- 🟢 [ISO 27001](https://documentation.wazuh.com/current/compliance/index.html) - Information security management standard. `4.x`
-- 🟢 [HIPAA](https://documentation.wazuh.com/current/compliance/hipaa/index.html) - Healthcare data protection. `4.x`
-- 🟢 [NIST 800-53](https://documentation.wazuh.com/current/compliance/nist/index.html) - Federal security controls. `4.x`
-- 🟢 [TSC (SOC 2)](https://documentation.wazuh.com/current/compliance/tsc/index.html) - Trust Services Criteria. `4.x`
-- 🟢 [Creating Custom SCA Policies](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html) - Writing your own configuration checks in the SCA policy format. `4.x`
-- 🟢 [Monitoring Execution of Malicious Commands](https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html) - Proof of concept that audits commands run by users on Linux endpoints. `4.x`
+- 🟢 [ISO 27001](https://documentation.wazuh.com/current/compliance/index.html) - Information security management standard. `5.x`
+- 🟢 [HIPAA](https://documentation.wazuh.com/current/compliance/hipaa/index.html) - Healthcare data protection. `5.x`
+- 🟢 [NIST 800-53](https://documentation.wazuh.com/current/compliance/nist/index.html) - Federal security controls. `5.x`
+- 🟢 [TSC (SOC 2)](https://documentation.wazuh.com/current/compliance/tsc/index.html) - Trust Services Criteria. `5.x`
+- 🟢 [Creating Custom SCA Policies](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html) - Writing your own configuration checks in the SCA policy format. `5.x`
+- 🟢 [Monitoring Execution of Malicious Commands](https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html) - Proof of concept that audits commands run by users on Linux endpoints. `5.x`
 
 ## Training & Certification
 
@@ -411,7 +413,7 @@ Community-contributed guides for specific use cases and advanced configurations.
 - 🟡 [Local Ollama in the Wazuh Dashboard](https://blog.pytoshka.me/en/post/local-ollama-in-the-wazuh-dashboard-for-llm-powered-insights/) - LLM-powered alert insights using a local Ollama instance embedded in the Wazuh Dashboard. `4.x`
 - 🟡 [Wazuh + AWS Bedrock + MCP (Part 1)](https://blog.pytoshka.me/en/post/wazuh-aws-bedrock-mcp-part-1/) - Integrating Wazuh with AWS Bedrock and Model Context Protocol for AI-driven security analysis. `4.x`
 - 🟡 [Wazuh + AWS Bedrock + MCP (Part 2)](https://blog.pytoshka.me/en/post/wazuh-aws-bedrock-mcp-part-2/) - Advanced configuration and use cases for Wazuh + AWS Bedrock + MCP integration. `4.x`
-- 🟢 [Leveraging LLMs for Alert Enrichment](https://documentation.wazuh.com/current/proof-of-concept-guide/leveraging-llms-for-alert-enrichment.html) - Official proof of concept that adds LLM-generated context to alerts. `4.x`
+- 🟢 [Leveraging LLMs for Alert Enrichment](https://documentation.wazuh.com/current/proof-of-concept-guide/leveraging-llms-for-alert-enrichment.html) - Official proof of concept that adds LLM-generated context to alerts. `5.x`
 
 ### Detection & Response
 
