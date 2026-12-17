@@ -820,7 +820,7 @@
     ],
     "evidence": "Tag v4.14.11 and v5.0.0-rc2"
   },
-  "https://github.com/wazuh/wazuh/blob/v5.0.0-rc3/tools/migration/wazuh-migrate-identity.py": {
+  "https://github.com/wazuh/wazuh/blob/v5.0.0/tools/migration/wazuh-migrate-identity.py": {
     "versions": [
       "5.x"
     ],
@@ -851,6 +851,13 @@
       "4.x"
     ],
     "evidence": "README names Wazuh: 4.12"
+  },
+  "https://github.com/xezpeleta/wazuh-skill": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "README names Wazuh 4.x and 5.x (added 2026-12-17)"
   },
   "https://github.com/xrisbarney/Wazuh-alert-manager": {
     "versions": [

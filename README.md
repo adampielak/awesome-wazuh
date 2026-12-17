@@ -70,7 +70,7 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: latest stable release 5.0.0 (2026-12-15); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc2. Links to `/current/` documentation cover 5.0 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (73), [Wazuh 4.x](versions/wazuh-4.x.md) (91), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (74), [Wazuh 4.x](versions/wazuh-4.x.md) (92), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -103,7 +103,7 @@ Latest stable 5.x release: 5.0.0 (2026-12-15).
 
 <!-- release-5.x:end -->
 
-- 🟢 [wazuh-migrate-identity.py](https://github.com/wazuh/wazuh/blob/v5.0.0-rc3/tools/migration/wazuh-migrate-identity.py) - Official script that carries agents, groups, group configuration, the enrollment password and API users from a 4.x manager into a fresh 5.0 installation. `5.x`
+- 🟢 [wazuh-migrate-identity.py](https://github.com/wazuh/wazuh/blob/v5.0.0/tools/migration/wazuh-migrate-identity.py) - Official script that carries agents, groups, group configuration, the enrollment password and API users from a 4.x manager into a fresh 5.0 installation. `5.x`
 - 🟢 [wazuh-indexer-security-analytics](https://github.com/wazuh/wazuh-indexer-security-analytics) - Fork of the OpenSearch Security Analytics plugin for the Wazuh indexer (detection rules, findings, alerts), developed on 5.0 branches. `5.x`
 
 ## Getting Started
@@ -377,6 +377,7 @@ Then reload: `systemctl daemon-reload`. If the indexer still needs extra time to
 - 🟡 [octopus237/Agentic-AI](https://github.com/octopus237/Agentic-AI) - An Agentic AI with correlation capabilities for Wazuh SIEM XDR deployment.
 - 🟡 [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) - MCP server that connects LLMs to Wazuh for natural language threat hunting, alert analysis and compliance checks. `4.x` `5.x`
 - 🟡 [lidless-labs/wazuh-mcp](https://github.com/lidless-labs/wazuh-mcp) - Read-only CLI and MCP server that brings Wazuh alerts, agents, vulnerabilities and rules into an AI client. `4.x`
+- 🟡 [xezpeleta/wazuh-skill](https://github.com/xezpeleta/wazuh-skill) - Agent Skill for operating Wazuh: agents, rules & decoders (4.x/5.x), alert investigation, dashboards, agent.conf/FIM/SCA. `4.x` `5.x`
 
 ## Compliance
 
