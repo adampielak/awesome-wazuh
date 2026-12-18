@@ -491,7 +491,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Dileep Kumar Chokkapu](https://medium.com/@dileepkumarchokkapu) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Dominik Sigl](https://isecng.de/) - Blog at isecng.de, 4 articles featured in the Wazuh Ambassadors newsroom.
 - [Dzidula Gati](https://medium.com/@dzidulajubilee) - Medium profile, 4 articles featured in the Wazuh Ambassadors newsroom.
-- [Edison Bujupi](https://medium.com/@ebujupi17) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
+- [Edison Bujupi](https://medium.com/@ebujupi17) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Efam Harris](https://medium.com/@efamharris) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Ekangwo Hernadez Ebolo](https://medium.com/@hsmiley) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Emmanuel Bama](https://emmanuelbama.net/) - Blog at emmanuelbama.net, 2 articles featured in the Wazuh Ambassadors newsroom.
@@ -547,7 +547,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Muhammad Moiz Uddin Rafay](https://medium.com/@moizuddinrafay) - Medium profile, 12 articles featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Shoaib Shafqat](https://medium.com/@mshoaibshafqat2) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Usman](https://medium.com/@usmannazir5503) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
-- [Mulayam Yadav](https://certbar.com/) - Blog at certbar.com, 3 articles featured in the Wazuh Ambassadors newsroom.
+- [Mulayam Yadav](https://certbar.com/) - Blog at certbar.com, 4 articles featured in the Wazuh Ambassadors newsroom.
 - [Muneer Baig](https://medium.com/@muneer.baig) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Nadim Saliby](https://blog.nadimjsaliby.com/) - Blog at blog.nadimjsaliby.com, 4 articles featured in the Wazuh Ambassadors newsroom.
 - [Oliver Roca](https://alistoir.com/) - Blog at alistoir.com, 3 articles featured in the Wazuh Ambassadors newsroom.
