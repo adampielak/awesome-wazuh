@@ -368,12 +368,12 @@ Then reload: `systemctl daemon-reload`. If the indexer still needs extra time to
 ### AI & MCP
 
 - 🟡 [MCP Server Wazuh](https://github.com/gbrigandi/mcp-server-wazuh) - Model Context Protocol server for Wazuh. `4.x`
-- 🟡 [Wazuh MCP Server](https://github.com/gensecaihq/Wazuh-MCP-Server) - Alternative MCP implementation. `4.x`
+- 🟡 [Wazuh MCP Server](https://github.com/alokemajumder/Wazuh-MCP-Server) - Alternative MCP implementation. `4.x`
 - 🟡 [zhadyz/AI_SOC](https://github.com/zhadyz/AI_SOC) - Open-source AI-augmented Security Operations Center using LLMs + Multi-Agent Orchestration | Foundation-Sec-8B | Wazuh | TheHive | RAG. `4.x`
 - 🟡 [INFOKOM-KI/Wazuh-MCP-Server](https://github.com/INFOKOM-KI/Wazuh-MCP-Server) - MCP server for SOC automation with Wazuh.
 - 🟡 [socfortress/wazuh-mcp-server](https://github.com/socfortress/wazuh-mcp-server) - MCP server for the Wazuh manager API.
 - 🟡 [soctalk/soctalk](https://github.com/soctalk/soctalk) - AI-powered multi-tenant SOC automation agent using LangGraph with Wazuh, Cortex, TheHive & MISP integration. `4.x`
-- 🟡 [gensecaihq/Wazuh-Autopilot](https://github.com/gensecaihq/Wazuh-Autopilot) - Agentic SOC for Wazuh built on Strands Agents that triages, investigates and plans response through the Wazuh MCP server. `4.x`
+- 🟡 [alokemajumder/Wazuh-Autopilot](https://github.com/alokemajumder/Wazuh-Autopilot) - Agentic SOC for Wazuh built on Strands Agents that triages, investigates and plans response through the Wazuh MCP server. `4.x`
 - 🟡 [octopus237/Agentic-AI](https://github.com/octopus237/Agentic-AI) - An Agentic AI with correlation capabilities for Wazuh SIEM XDR deployment.
 - 🟡 [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) - MCP server that connects LLMs to Wazuh for natural language threat hunting, alert analysis and compliance checks. `4.x` `5.x`
 - 🟡 [lidless-labs/wazuh-mcp](https://github.com/lidless-labs/wazuh-mcp) - Read-only CLI and MCP server that brings Wazuh alerts, agents, vulnerabilities and rules into an AI client. `4.x`

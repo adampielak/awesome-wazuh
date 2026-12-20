@@ -321,6 +321,18 @@
     "scope": "unverified",
     "evidence": "No Wazuh version named in the README or version files"
   },
+  "https://github.com/alokemajumder/Wazuh-Autopilot": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.14"
+  },
+  "https://github.com/alokemajumder/Wazuh-MCP-Server": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.8.0, Wazuh-4.8.0"
+  },
   "https://github.com/alonsobsd/wazuh-freebsd-ruleset": {
     "scope": "unverified",
     "evidence": "No Wazuh version named in the README or version files"
@@ -426,18 +438,6 @@
       "4.x"
     ],
     "evidence": "README names Wazuh server (v4.12"
-  },
-  "https://github.com/gensecaihq/Wazuh-Autopilot": {
-    "versions": [
-      "4.x"
-    ],
-    "evidence": "README names Wazuh 4.14"
-  },
-  "https://github.com/gensecaihq/Wazuh-MCP-Server": {
-    "versions": [
-      "4.x"
-    ],
-    "evidence": "README names Wazuh 4.8.0, Wazuh-4.8.0"
   },
   "https://github.com/grulicht/terraform-provider-wazuh": {
     "versions": [
