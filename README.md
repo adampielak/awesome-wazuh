@@ -376,7 +376,7 @@ Then reload: `systemctl daemon-reload`. If the indexer still needs extra time to
 - 🟡 [alokemajumder/Wazuh-Autopilot](https://github.com/alokemajumder/Wazuh-Autopilot) - Agentic SOC for Wazuh built on Strands Agents that triages, investigates and plans response through the Wazuh MCP server. `4.x`
 - 🟡 [octopus237/Agentic-AI](https://github.com/octopus237/Agentic-AI) - An Agentic AI with correlation capabilities for Wazuh SIEM XDR deployment.
 - 🟡 [Sbharadwaj05/sb-siem-mcp](https://github.com/Sbharadwaj05/sb-siem-mcp) - MCP server that connects LLMs to Wazuh for natural language threat hunting, alert analysis and compliance checks. `4.x` `5.x`
-- 🟡 [lidless-labs/wazuh-mcp](https://github.com/lidless-labs/wazuh-mcp) - Read-only CLI and MCP server that brings Wazuh alerts, agents, vulnerabilities and rules into an AI client. `4.x`
+- 🟡 [escoffier-labs/wazuh-mcp](https://github.com/escoffier-labs/wazuh-mcp) - Read-only CLI and MCP server that brings Wazuh alerts, agents, vulnerabilities and rules into an AI client. `4.x`
 - 🟡 [xezpeleta/wazuh-skill](https://github.com/xezpeleta/wazuh-skill) - Agent Skill for operating Wazuh: agents, rules & decoders (4.x/5.x), alert investigation, dashboards, agent.conf/FIM/SCA. `4.x` `5.x`
 
 ## Compliance
@@ -446,7 +446,7 @@ Home labs and SOC lab builds with Wazuh.
 - 🟡 [pho5nix/Red-Threat-Redemption-SIEM](https://github.com/pho5nix/Red-Threat-Redemption-SIEM) - Debian 13 SIEM build with Elasticsearch, Kibana, Filebeat, Vector, Wazuh manager, Zeek and pfSense/Suricata integration. `4.x`
 - 🟡 [manishrawat21/soc-automation-lab](https://github.com/manishrawat21/soc-automation-lab) - Documented SOC automation workflow using Wazuh, N8N, Caldera, and Velociraptor.
 - 🟡 [Francis206/wazuh-ai-soc-azure](https://github.com/Francis206/wazuh-ai-soc-azure) - SOC lab on Azure that pairs Wazuh with fine-tuned LLMs for alert triage. `4.x`
-- 🟡 [lidless-labs/soc-stack](https://github.com/lidless-labs/soc-stack) - One-command installer for a self-hosted SOC lab on Proxmox with Wazuh, TheHive, Cortex, MISP, Zeek, Suricata and MCP servers. `4.x`
+- 🟡 [escoffier-labs/soc-stack](https://github.com/escoffier-labs/soc-stack) - One-command installer for a self-hosted SOC lab on Proxmox with Wazuh, TheHive, Cortex, MISP, Zeek, Suricata and MCP servers. `4.x`
 
 ### General
 

@@ -407,6 +407,18 @@
     ],
     "evidence": "README names Wazuh 4.x (added 2026-11-30)"
   },
+  "https://github.com/escoffier-labs/soc-stack": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "docs/operations/artifact-pins.md pins the Wazuh 4.9 installer, wazuh_version 4.9.2 (added 2026-11-30)"
+  },
+  "https://github.com/escoffier-labs/wazuh-mcp": {
+    "versions": [
+      "4.x"
+    ],
+    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
+  },
   "https://github.com/Esther7171/Wazuh-SOC-Lab": {
     "versions": [
       "4.x"
@@ -536,18 +548,6 @@
   "https://github.com/lex-org/wazuh-tenant-orchestrator": {
     "scope": "unverified",
     "evidence": "No Wazuh version named in the README or version files"
-  },
-  "https://github.com/lidless-labs/soc-stack": {
-    "versions": [
-      "4.x"
-    ],
-    "evidence": "docs/operations/artifact-pins.md pins the Wazuh 4.9 installer, wazuh_version 4.9.2 (added 2026-11-30)"
-  },
-  "https://github.com/lidless-labs/wazuh-mcp": {
-    "versions": [
-      "4.x"
-    ],
-    "evidence": "README names Wazuh 4.x (added 2026-11-30)"
   },
   "https://github.com/M-med/Active-Directory-Simulation-Attack-": {
     "versions": [
