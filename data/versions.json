@@ -840,7 +840,7 @@
     ],
     "evidence": "Reported 2025-07-22 on the latest release; only 4.x had stable releases then"
   },
-  "https://github.com/wazuh/wazuh/tree/v4.14.11/ruleset": {
+  "https://github.com/wazuh/wazuh/tree/v4.14.12/ruleset": {
     "versions": [
       "4.x"
     ],

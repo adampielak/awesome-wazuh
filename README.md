@@ -68,9 +68,9 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 <!-- versions:begin -->
 
-Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: latest stable release 5.0.0 (2026-12-15); 4.x: latest stable release 4.14.11 (2026-11-25), pre-release 4.14.12-rc2. Links to `/current/` documentation cover 5.0 and carry its tag.
+Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: latest stable release 5.0.0 (2026-12-15); 4.x: latest stable release 4.14.12 (2026-12-21). Links to `/current/` documentation cover 5.0 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (74), [Wazuh 4.x](versions/wazuh-4.x.md) (92), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (74), [Wazuh 4.x](versions/wazuh-4.x.md) (91), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -78,12 +78,11 @@ The whole list split by version, with the evidence for each entry: [Wazuh 5.x](v
 
 <!-- release-4.x:begin -->
 
-Latest stable 4.x release: 4.14.11 (2026-11-25). Next version in pre-release: 4.14.12-rc2 (2026-12-15).
+Latest stable 4.x release: 4.14.12 (2026-12-21).
 
-- 🟢 [Wazuh 4.14.11](https://github.com/wazuh/wazuh/releases/tag/v4.14.11) - Latest stable 4.x release, published 2026-11-25. `4.x`
-- 🟢 [4.14.11 Release Notes](https://documentation.wazuh.com/4.14/release-notes/release-4-14-11.html) - Fixes and changes in 4.14.11. `4.x`
+- 🟢 [Wazuh 4.14.12](https://github.com/wazuh/wazuh/releases/tag/v4.14.12) - Latest stable 4.x release, published 2026-12-21. `4.x`
+- 🟢 [4.14.12 Release Notes](https://documentation.wazuh.com/4.14/release-notes/release-4-14-12.html) - Fixes and changes in 4.14.12. `4.x`
 - 🟢 [Wazuh 4.14 Documentation](https://documentation.wazuh.com/4.14/index.html) - Documentation pinned to 4.14, independent of what `/current/` points to. `4.x`
-- 🟢 [Wazuh 4.14.12-rc2](https://github.com/wazuh/wazuh/releases/tag/v4.14.12-rc2) - Latest 4.x pre-release, published 2026-12-15. Not for production. `4.x`
 
 <!-- release-4.x:end -->
 
@@ -158,7 +157,7 @@ Step-by-step setup walkthroughs for Wazuh installation, configuration, and opera
 
 - 🟢 [Rules Documentation](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) - Rule syntax and optimization. `5.x`
 - 🟢 [Custom Rules Guide](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html) - Writing and testing custom rules. `5.x`
-- 🟢 [Official Ruleset](https://github.com/wazuh/wazuh/tree/v4.14.11/ruleset) - Default rules, decoders, CDB lists and SCA policies shipped with Wazuh 4.14. `4.x`
+- 🟢 [Official Ruleset](https://github.com/wazuh/wazuh/tree/v4.14.12/ruleset) - Default rules, decoders, CDB lists and SCA policies shipped with Wazuh 4.14. `4.x`
 
 ### Rule Testing
 
