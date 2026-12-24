@@ -543,8 +543,8 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Muhammad Akmalul Hakim Samsuri](https://medium.com/@akimakmal88) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Ali](https://medium.com/@alijan262000) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Jawwad](https://medium.com/@muhammadjawwadsiddiquii) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
-- [Muhammad Moiz Uddin Rafay](https://medium.com/@moizuddinrafay) - Medium profile, 12 articles featured in the Wazuh Ambassadors newsroom.
-- [Muhammad Shoaib Shafqat](https://medium.com/@mshoaibshafqat2) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
+- [Muhammad Moiz Uddin Rafay](https://medium.com/@moizuddinrafay) - Medium profile, 13 articles featured in the Wazuh Ambassadors newsroom.
+- [Muhammad Shoaib Shafqat](https://medium.com/@mshoaibshafqat2) - Medium profile, 4 articles featured in the Wazuh Ambassadors newsroom.
 - [Muhammad Usman](https://medium.com/@usmannazir5503) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
 - [Mulayam Yadav](https://certbar.com/) - Blog at certbar.com, 4 articles featured in the Wazuh Ambassadors newsroom.
 - [Muneer Baig](https://medium.com/@muneer.baig) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
