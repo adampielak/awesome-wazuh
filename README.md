@@ -482,7 +482,7 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Benyamin Mahdikhani](https://medium.com/@benyaminmahdikhany) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Bruno Castel](https://medium.com/@bcastel) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Candra Utama](https://medium.com/@utama.candra) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
-- [Chinaza Emmanuela Obidike](https://medium.com/@chinazaObidike) - Medium profile, 2 articles featured in the Wazuh Ambassadors newsroom.
+- [Chinaza Obidike](https://medium.com/@chinazaObidike) - Medium profile, 3 articles featured in the Wazuh Ambassadors newsroom.
 - [Christian Vega](https://chr1sv3g4.substack.com/) - Blog at chr1sv3g4.substack.com, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Daniel Oseghale](https://medium.com/@daniel_25366) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Daniel Stanislowsky](https://clockworkcomputerip.blogspot.com/) - Blog at clockworkcomputerip.blogspot.com, 15 articles featured in the Wazuh Ambassadors newsroom.
