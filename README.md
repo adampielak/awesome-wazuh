@@ -70,7 +70,7 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: latest stable release 5.0.0 (2026-12-15); 4.x: latest stable release 4.14.12 (2026-12-21). Links to `/current/` documentation cover 5.0 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (74), [Wazuh 4.x](versions/wazuh-4.x.md) (91), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (75), [Wazuh 4.x](versions/wazuh-4.x.md) (92), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -204,6 +204,7 @@ Decoders and rulesets for specific devices, appliances, and platforms.
 - 🟡 [k1shlabs/PHP2Shell-Detection-with-Wazuh](https://github.com/k1shlabs/PHP2Shell-Detection-with-Wazuh) - Wazuh detection content for PHP2Shell (CVE-2026-109618 and CVE-2026-109619): 6 rules, 3 decoders, Apache LogFormat and an SCA policy. `4.x`
 - 🟡 [captainobvious-sec/wazuh-field-notes](https://github.com/captainobvious-sec/wazuh-field-notes) - Rules, decoders and dashboards for Windows/AD, RHEL-family Linux, Proxmox VE and PBS, and UniFi, tested on Wazuh 4.14. `4.x`
 - 🟡 [Halino/Wazuh-Unifi](https://github.com/Halino/Wazuh-Unifi) - Wazuh decoders and rules for UniFi CEF (SIEM export) and device syslog. `4.x`
+- 🟡 [evangress/wazuh-unifi-rules](https://github.com/evangress/wazuh-unifi-rules) - Wazuh alert rules for Ubiquiti UniFi CEF syslog: IDS/IPS threats, honeypot, rogue AP, admin logins, config and firewall changes, WAN outages and offline... `4.x` `5.x`
 
 ### Detection Modules
 

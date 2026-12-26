@@ -429,6 +429,13 @@
     "scope": "unverified",
     "evidence": "No Wazuh version named in the README or version files"
   },
+  "https://github.com/evangress/wazuh-unifi-rules": {
+    "versions": [
+      "4.x",
+      "5.x"
+    ],
+    "evidence": "README names Wazuh 4.x and 5.x (added 2026-12-26)"
+  },
   "https://github.com/EvilForge/wazuh-unifi-decoder": {
     "scope": "unverified",
     "evidence": "No Wazuh version named in the README or version files"
