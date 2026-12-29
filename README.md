@@ -68,9 +68,9 @@ Wazuh 5.0 changes the agent protocol, the analysis engine and the upgrade path, 
 
 <!-- versions:begin -->
 
-Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: latest stable release 5.0.0 (2026-12-15); 4.x: latest stable release 4.14.12 (2026-12-21). Links to `/current/` documentation cover 5.0 and carry its tag.
+Release status from the [wazuh/wazuh releases](https://github.com/wazuh/wazuh/releases), checked daily: 5.x: latest stable release 5.0.0 (2026-12-15), pre-release 5.0.1-rc1; 4.x: latest stable release 4.14.12 (2026-12-21). Links to `/current/` documentation cover 5.0 and carry its tag.
 
-The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (75), [Wazuh 4.x](versions/wazuh-4.x.md) (92), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (128), [not verified](versions/unverified.md) (47).
+The whole list split by version, with the evidence for each entry: [Wazuh 5.x](versions/wazuh-5.x.md) (76), [Wazuh 4.x](versions/wazuh-4.x.md) (92), [Wazuh 3.x](versions/wazuh-3.x.md) (2), [version-independent](versions/version-independent.md) (127), [not verified](versions/unverified.md) (47).
 
 <!-- versions:end -->
 
@@ -94,11 +94,12 @@ Wazuh 5.0 moves agent to manager traffic to HTTPS, replaces `analysisd` with the
 
 <!-- release-5.x:begin -->
 
-Latest stable 5.x release: 5.0.0 (2026-12-15).
+Latest stable 5.x release: 5.0.0 (2026-12-15). Next version in pre-release: 5.0.1-rc1 (2026-12-28).
 
 - 🟢 [Wazuh 5.0.0](https://github.com/wazuh/wazuh/releases/tag/v5.0.0) - Latest stable 5.x release, published 2026-12-15. `5.x`
 - 🟢 [5.0.0 Release Notes](https://documentation.wazuh.com/5.0/release-notes/release-5-0-0.html) - Fixes and changes in 5.0.0. `5.x`
 - 🟢 [Wazuh 5.0 Documentation](https://documentation.wazuh.com/5.0/index.html) - Documentation pinned to 5.0, independent of what `/current/` points to. `5.x`
+- 🟢 [Wazuh 5.0.1-rc1](https://github.com/wazuh/wazuh/releases/tag/v5.0.1-rc1) - Latest 5.x pre-release, published 2026-12-28. Not for production. `5.x`
 
 <!-- release-5.x:end -->
 
@@ -524,7 +525,6 @@ Blogs and Medium profiles of ambassadors, rebuilt daily from the newsroom, plus 
 - [Juan Matthews Rebello Santos](https://juanmathewsrebellosantos.com/) - Blog at juanmathewsrebellosantos.com, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Karan Khatri](https://karankessy.github.io/) - Blog at karankessy.github.io, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Karan Khatri Regmi](https://karanregmi.com.np/) - Blog at karanregmi.com.np, 1 article featured in the Wazuh Ambassadors newsroom.
-- [Kat Fitzgerald](https://sashatheflamingo.xyz/) - Blog at sashatheflamingo.xyz, 1 article featured in the Wazuh Ambassadors newsroom.
 - [Kevin Branch](https://bluewolfninja.com/) - Blog at bluewolfninja.com, 8 articles featured in the Wazuh Ambassadors newsroom.
 - [Killian Prin-Abeil](https://aukfood.fr/) - Blog at aukfood.fr, 5 articles featured in the Wazuh Ambassadors newsroom.
 - [Kislley Rodrigues](https://medium.com/@m0us3r) - Medium profile, 1 article featured in the Wazuh Ambassadors newsroom.
